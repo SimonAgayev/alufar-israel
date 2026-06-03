@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALUFAR Israel | מערכות וקטלוגים טכניים</title>
+    <style>
+      :root {
+        --paper: #f7f5ef;
+        --surface: #ffffff;
+        --surface-soft: #fbfaf7;
+        --ink: #181818;
+        --muted: #706c64;
+        --gold: #b8945c;
+        --gold-soft: #d2b77e;
+        --line: rgba(31, 31, 31, 0.11);
+        --shadow: 0 18px 60px rgba(24, 24, 24, 0.08);
+        --soft-shadow: 0 10px 34px rgba(24, 24, 24, 0.07);
+        --radius: 8px;
+        --serif: "Cormorant Garamond", "Times New Roman", serif;
+        --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(184, 148, 92, 0.1), transparent 30%),
+          linear-gradient(180deg, #ffffff 0%, var(--paper) 44%, #f9f7f2 100%);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        padding: 18px clamp(18px, 3vw, 42px);
+        background: rgba(255, 255, 255, 0.78);
+        border-bottom: 1px solid rgba(31, 31, 31, 0.08);
+        backdrop-filter: blur(18px);
+        direction: ltr;
+      }
+
+      .brand {
+        direction: ltr;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 9px;
+        letter-spacing: 0.36em;
+        font-size: 14px;
+        font-weight: 700;
+        color: #161616;
+        white-space: nowrap;
+      }
+
+      .brand span {
+        letter-spacing: 0.16em;
+        color: var(--gold);
+      }
+
+      .desktop-nav {
+        position: absolute;
+        top: 66px;
+        right: clamp(18px, 3vw, 42px);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 230px;
+        padding: 14px;
+        background: rgba(17, 18, 20, 0.9);
+        border: 1px solid rgba(184, 148, 92, 0.24);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(18px);
+        direction: rtl;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: 240ms ease;
+      }
+
+      .topbar.is-open .desktop-nav {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .desktop-nav a {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(247, 241, 231, 0.9);
+        padding: 13px 10px;
+        text-align: right;
+        font-size: 14px;
+      }
+
+      .desktop-nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .desktop-nav a:hover {
+        color: #fff;
+        background: rgba(184, 148, 92, 0.12);
+      }
+
+      .hamburger {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: transparent;
+        color: #181818;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        position: absolute;
+        left: 7px;
+        right: 7px;
+        height: 1.5px;
+        background: currentColor;
+      }
+
+      .hamburger span:nth-child(1) {
+        top: 10px;
+      }
+
+      .hamburger span:nth-child(2) {
+        top: 17px;
+      }
+
+      .hamburger span:nth-child(3) {
+        top: 24px;
+      }
+
+      .library-shell {
+        direction: ltr;
+        display: grid;
+        grid-template-columns: clamp(265px, 21vw, 340px) minmax(0, 1fr);
+        align-items: start;
+        min-height: calc(100vh - 75px);
+      }
+
+      .library-shell > * {
+        direction: rtl;
+      }
+
+      .category-menu {
+        position: sticky;
+        top: 75px;
+        height: calc(100vh - 75px);
+        overflow-y: auto;
+        padding: 0;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(184, 148, 92, 0.16), transparent 34%),
+          linear-gradient(180deg, #22262c 0%, #161b21 52%, #11151a 100%);
+        color: #f6efe3;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 18px 0 48px rgba(10, 12, 16, 0.18);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .category-menu::-webkit-scrollbar {
+        width: 0;
+      }
+
+      .category-intro {
+        min-height: 106px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 26px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--gold-soft);
+      }
+
+      .category-header-icon {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+      }
+
+      .category-intro strong {
+        display: block;
+        color: #c5a46f;
+        font-size: 21px;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .category-main {
+        min-height: 106px;
+        color: #c5a46f;
+        gap: 16px;
+        padding: 26px 28px;
+      }
+
+      .category-main .category-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        color: var(--gold-soft);
+      }
+
+      .category-main .category-text strong {
+        color: inherit;
+        font-size: 21px;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .category-group {
+        padding: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .category-button,
+      .category-link {
+        position: relative;
+        width: 100%;
+        border: 1px solid transparent;
+        background: transparent;
+        color: rgba(246, 239, 227, 0.78);
+        cursor: pointer;
+        text-align: right;
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        min-height: 82px;
+        padding: 18px 28px 18px 22px;
+        border-radius: 0;
+        font-family: var(--sans);
+        transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      }
+
+      .category-icon {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .category-icon svg {
+        width: 30px;
+        height: 30px;
+        stroke-width: 1.35;
+      }
+
+      .category-sublist {
+        margin: 0;
+        padding: 0;
+        border-right: 0;
+      }
+
+      .category-text {
+        display: grid;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .category-text strong {
+        color: inherit;
+        font-size: 15px;
+        line-height: 1.2;
+        font-weight: 800;
+      }
+
+      .category-text small {
+        direction: ltr;
+        justify-self: end;
+        color: rgba(246, 239, 227, 0.58);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .category-button:hover,
+      .category-link:hover,
+      .category-button.is-active,
+      .category-link.is-active {
+        color: #fff8ec;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05)),
+          rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.04);
+      }
+
+      .category-button.is-active::before,
+      .category-link.is-active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #dec389, #b89050);
+        box-shadow: 0 0 18px rgba(184, 148, 92, 0.55);
+      }
+
+      .category-button.is-active .category-icon,
+      .category-link.is-active .category-icon {
+        color: #c7a46c;
+      }
+
+      .category-download {
+        margin: auto 28px 32px;
+        min-height: 66px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        color: rgba(255, 248, 236, 0.9);
+        text-decoration: none;
+        transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      }
+
+      .category-download:hover {
+        border-color: rgba(184, 148, 92, 0.72);
+        background: rgba(184, 148, 92, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .category-download svg {
+        width: 28px;
+        height: 28px;
+        stroke-width: 1.45;
+        color: #f1e5cf;
+      }
+
+      .category-download strong,
+      .category-download small {
+        display: block;
+      }
+
+      .category-download strong {
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .category-download small {
+        margin-top: 3px;
+        color: rgba(246, 239, 227, 0.68);
+        font-size: 12px;
+        direction: ltr;
+      }
+
+      .system-tab {
+        font-family: var(--sans);
+      }
+
+      .content {
+        width: 100%;
+        min-width: 0;
+        padding: clamp(16px, 1.8vw, 28px) clamp(14px, 1.9vw, 28px) 34px;
+      }
+
+      .hero-card {
+        position: relative;
+        min-height: clamp(310px, 35vw, 470px);
+        overflow: hidden;
+        border-radius: 0 0 var(--radius) var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        isolation: isolate;
+      }
+
+      .hero-card img {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center right;
+        filter: saturate(0.93) contrast(1.02);
+      }
+
+      .hero-card-ft50 img {
+        object-position: center center;
+      }
+
+      .hero-card-s34 img {
+        object-position: center center;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.91) 25%, rgba(255, 255, 255, 0.48) 47%, rgba(255, 255, 255, 0.04) 70%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.24));
+        pointer-events: none;
+      }
+
+      .hero-card-s34::before {
+        background:
+          linear-gradient(270deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 27%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.03) 73%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.18));
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        width: min(520px, 45vw);
+        padding: clamp(36px, 5vw, 68px) clamp(24px, 4vw, 64px);
+      }
+
+      .hero-card-ft50 .hero-copy,
+      .hero-card-w50 .hero-copy,
+      .hero-card-wt70 .hero-copy,
+      .hero-card-railings .hero-copy,
+      .hero-card-furniture .hero-copy,
+      .hero-card-industrial .hero-copy {
+        margin-left: 0;
+        margin-right: auto;
+        text-align: right;
+      }
+
+      .hero-card-s34 .hero-copy {
+        margin-right: 0;
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .kicker {
+        margin: 0 0 13px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        margin: 0;
+        color: #151515;
+        font-size: clamp(34px, 4vw, 58px);
+        line-height: 0.95;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .system-code {
+        display: block;
+        margin-top: 8px;
+        color: var(--gold);
+        font-size: clamp(32px, 3.4vw, 52px);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-copy p {
+        margin: 28px 0 0;
+        max-width: 420px;
+        color: #494642;
+        font-size: clamp(15px, 1.2vw, 18px);
+        line-height: 2;
+        font-weight: 500;
+      }
+
+      .hero-copy ul {
+        margin: 24px 0 0;
+        max-width: 560px;
+        padding: 0 20px 0 0;
+        color: #494642;
+        font-size: clamp(14px, 1vw, 16px);
+        line-height: 1.85;
+        font-weight: 600;
+      }
+
+      .hero-copy li {
+        margin: 0 0 6px;
+      }
+
+      .download-button {
+        margin-top: 30px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid rgba(184, 148, 92, 0.65);
+        border-radius: 7px;
+        padding: 15px 24px;
+        color: var(--gold);
+        background: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        font-weight: 800;
+        transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+
+      .download-button:hover {
+        transform: translateY(-2px);
+        background: #171717;
+        color: #f4e4c5;
+      }
+
+
+      .feature-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid rgba(31, 31, 31, 0.08);
+        box-shadow: 0 18px 36px rgba(24, 24, 24, 0.05);
+      }
+
+      .feature {
+        min-height: 94px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 19px clamp(12px, 1.5vw, 24px);
+        border-left: 1px solid rgba(31, 31, 31, 0.1);
+      }
+
+      .feature:last-child {
+        border-left: 0;
+      }
+
+      .feature svg {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        color: var(--gold);
+        stroke-width: 1.45;
+      }
+
+      .feature strong {
+        display: block;
+        color: #292723;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .feature span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .profile-overview {
+        direction: ltr;
+        display: grid;
+        grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
+        gap: 0;
+        align-items: stretch;
+        overflow: hidden;
+        padding: clamp(30px, 4vw, 58px) clamp(10px, 1.5vw, 24px) 0;
+        border-radius: 8px;
+      }
+
+      .profile-visual,
+      .profile-copy {
+        direction: rtl;
+        min-width: 0;
+        background: #eef1f3;
+        border: 1px solid rgba(31, 31, 31, 0.08);
+      }
+
+      .profile-visual {
+        margin: 0;
+        min-height: clamp(320px, 34vw, 520px);
+        padding: clamp(18px, 2.4vw, 34px);
+        overflow: hidden;
+        border-left: 0;
+        border-radius: 8px 0 0 8px;
+      }
+
+      .profile-visual img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .profile-copy {
+        border-right: 0;
+        border-radius: 0 8px 8px 0;
+        padding: clamp(30px, 4vw, 56px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .profile-copy .kicker {
+        margin-bottom: 16px;
+      }
+
+      .profile-copy h2 {
+        margin: 0;
+        color: #171717;
+        font-size: clamp(28px, 3vw, 46px);
+        line-height: 1.05;
+        font-weight: 800;
+      }
+
+      .profile-copy p {
+        margin: 22px 0 0;
+        max-width: 620px;
+        color: #494642;
+        font-size: clamp(15px, 1.05vw, 18px);
+        line-height: 2;
+        font-weight: 500;
+      }
+
+      .profile-copy ul,
+      .profile-copy ol {
+        margin: 22px 0 0;
+        max-width: 720px;
+        padding: 0 22px 0 0;
+        color: #494642;
+        font-size: clamp(15px, 1.05vw, 18px);
+        line-height: 2;
+        font-weight: 500;
+      }
+
+      .profile-copy li {
+        margin: 0 0 4px;
+      }
+
+      .profile-description-block > p {
+        margin-top: 22px;
+      }
+
+      .profile-description-block strong {
+        display: block;
+        margin-top: 22px;
+        color: #171717;
+        font-size: clamp(15px, 1.05vw, 18px);
+        line-height: 1.8;
+      }
+
+      .profile-copy .download-button {
+        align-self: flex-start;
+      }
+
+      .profile-tabs {
+        direction: ltr;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: clamp(24px, 3vw, 42px) clamp(10px, 1.5vw, 24px) 0;
+      }
+
+      .profile-tab {
+        min-width: 104px;
+        min-height: 48px;
+        border: 1px solid rgba(31, 31, 31, 0.12);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #292723;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        box-shadow: 0 10px 26px rgba(24, 24, 24, 0.05);
+        transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      }
+
+      .profile-tab:hover,
+      .profile-tab.is-active {
+        background: #171717;
+        border-color: #171717;
+        color: #f4e4c5;
+        transform: translateY(-1px);
+      }
+
+      .technical-grid {
+        display: grid;
+        grid-template-columns: 43% 57%;
+        gap: clamp(22px, 3vw, 42px);
+        padding: clamp(28px, 4vw, 54px) clamp(10px, 1.5vw, 24px) 0;
+      }
+
+      .panel {
+        min-width: 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        margin: 0;
+        color: #24221f;
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: 800;
+      }
+
+      .show-all {
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .detail-tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .detail-tile {
+        min-height: 210px;
+        overflow: hidden;
+        border: 1px solid rgba(31, 31, 31, 0.08);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .detail-tile img,
+      .detail-tile svg {
+        width: 100%;
+        height: 100%;
+        min-height: 210px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .docs-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .doc-card {
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid rgba(31, 31, 31, 0.09);
+        border-radius: 8px;
+        background: #fff;
+        padding: 22px 18px;
+        box-shadow: var(--soft-shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .doc-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(184, 148, 92, 0.45);
+        box-shadow: 0 18px 44px rgba(24, 24, 24, 0.12);
+      }
+
+      .file-icon {
+        width: 42px;
+        height: 42px;
+        color: #d3483f;
+      }
+
+      .file-icon.blue {
+        color: #3c77b9;
+      }
+
+      .doc-card h3 {
+        margin: 16px 0 6px;
+        color: #2b2926;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .doc-card p {
+        margin: 0;
+        color: #6d6961;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .doc-card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .gallery-section {
+        padding: clamp(28px, 4vw, 50px) clamp(10px, 1.5vw, 24px) 0;
+      }
+
+      .gallery-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-card {
+        height: clamp(118px, 11vw, 170px);
+        overflow: hidden;
+        border-radius: 8px;
+        background: #ddd;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.045);
+      }
+
+      .gallery-arrow {
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(31, 31, 31, 0.12);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #2b2926;
+        box-shadow: var(--soft-shadow);
+      }
+
+      @media (max-width: 1100px) {
+        .library-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .category-menu {
+          position: relative;
+          top: auto;
+          height: auto;
+          padding: 18px;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 18px 42px rgba(10, 12, 16, 0.12);
+        }
+
+        .category-intro {
+          padding-bottom: 16px;
+        }
+
+        .category-group {
+          padding: 14px 0;
+        }
+
+        .category-sublist {
+          display: flex;
+          gap: 8px;
+          overflow-x: auto;
+          margin: 10px 0 0;
+          padding: 0;
+          border-right: 0;
+        }
+
+        .category-link {
+          width: auto;
+          white-space: nowrap;
+        }
+
+        .category-main {
+          width: 100%;
+        }
+
+        .feature-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .feature:nth-child(3n) {
+          border-left: 0;
+        }
+
+        .profile-overview {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-visual {
+          min-height: clamp(300px, 58vw, 520px);
+          border-left: 1px solid rgba(31, 31, 31, 0.08);
+          border-bottom: 0;
+          border-radius: 8px 8px 0 0;
+        }
+
+        .profile-copy {
+          border-right: 1px solid rgba(31, 31, 31, 0.08);
+          border-top: 0;
+          border-radius: 0 0 8px 8px;
+        }
+
+        .profile-tabs {
+          direction: ltr;
+          overflow-x: auto;
+          flex-wrap: nowrap;
+          padding-bottom: 2px;
+        }
+
+        .profile-tab {
+          flex: 0 0 auto;
+        }
+
+        .technical-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          padding: 15px 16px;
+        }
+
+        .library-shell {
+          display: block;
+        }
+
+        .category-menu {
+          display: none;
+        }
+
+        .brand {
+          letter-spacing: 0.24em;
+          font-size: 12px;
+        }
+
+        .back-link {
+          font-size: 12px;
+        }
+
+        .content {
+          padding-inline: 10px;
+        }
+
+        .hero-card {
+          min-height: 560px;
+          border-radius: 0 0 10px 10px;
+        }
+
+        .hero-card img {
+          object-position: center;
+        }
+
+        .hero-card::before {
+          background:
+            linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.83) 42%, rgba(255,255,255,0.22) 70%, rgba(255,255,255,0.06) 100%),
+            linear-gradient(90deg, rgba(255,255,255,.72), transparent);
+        }
+
+        .hero-copy {
+          width: 100%;
+          padding: 34px 24px;
+        }
+
+        .hero-copy p {
+          max-width: 100%;
+          line-height: 1.8;
+        }
+
+        .feature-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-overview {
+          padding-top: 24px;
+        }
+
+        .profile-copy {
+          padding: 28px 24px;
+        }
+
+        .feature,
+        .feature:nth-child(3n) {
+          border-left: 0;
+          border-bottom: 1px solid rgba(31, 31, 31, 0.08);
+        }
+
+        .detail-tiles,
+        .docs-grid,
+        .gallery-row {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-card {
+          height: 210px;
+        }
+
+        .gallery-arrow {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="preview.html#top">ALUFAR <span>ISRAEL</span></a>
+        <nav class="desktop-nav" aria-label="ניווט ראשי">
+          <a href="preview.html#projects-israel">פרויקטים בישראל</a>
+          <a href="all-projects.html">פרויקטים בעולם</a>
+          <a href="systems.html">מערכות וקטלוגים</a>
+          <a href="preview.html#about">המפעל שלנו</a>
+          <a href="preview.html#contact">צור קשר</a>
+        </nav>
+        <button class="hamburger" type="button" data-menu-toggle aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
+      </header>
+
+      <div class="library-shell">
+        <aside class="category-menu" aria-label="תפריט מערכות">
+          <div class="category-intro">
+            <span class="category-header-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 20V5h11v15" />
+                <path d="M15 10h5v10" />
+                <path d="M7 8h2" />
+                <path d="M11 8h2" />
+                <path d="M7 12h2" />
+                <path d="M11 12h2" />
+                <path d="M7 16h2" />
+                <path d="M17 14h1" />
+                <path d="M17 17h1" />
+              </svg>
+            </span>
+            <strong>מערכות אלומיניום</strong>
+          </div>
+
+          <section class="category-group">
+            <button class="category-link system-tab is-active" type="button" data-system="ft50">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M5 21V4h12v17" />
+                  <path d="M17 9h3v12" />
+                  <path d="M8 8h2" />
+                  <path d="M12 8h2" />
+                  <path d="M8 12h2" />
+                  <path d="M12 12h2" />
+                  <path d="M8 16h2" />
+                  <path d="M12 16h2" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מערכות חזית</strong></span>
+            </button>
+            <button class="category-link system-tab" type="button" data-system="w50">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="4" y="4" width="16" height="16" />
+                  <path d="M12 4v16" />
+                  <path d="M4 12h16" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מערכות חלונות ודלתות</strong></span>
+            </button>
+            <button class="category-link system-tab" type="button" data-system="s34">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="5" y="3" width="14" height="18" />
+                  <path d="M9 3v18" />
+                  <path d="M15 3v18" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מערכות הזזה</strong></span>
+            </button>
+            <button class="category-link system-tab" type="button" data-system="wt70">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 16h16" />
+                  <path d="M5 10h14" />
+                  <path d="M7 10v6" />
+                  <path d="M12 10v6" />
+                  <path d="M17 10v6" />
+                  <path d="M6 20h12" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מערכות זכוכית ומרפסות</strong></span>
+            </button>
+            <button class="category-link system-tab" type="button" data-system="railings">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 16h16" />
+                  <path d="M5 10h14" />
+                  <path d="M7 10v6" />
+                  <path d="M12 10v6" />
+                  <path d="M17 10v6" />
+                  <path d="M6 20h12" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מעקות</strong></span>
+            </button>
+          </section>
+
+          <section class="category-group">
+            <button class="category-link category-main system-tab" type="button" data-system="furniture">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="6" y="5" width="12" height="14" />
+                  <path d="M6 11h12" />
+                  <path d="M10 5v14" />
+                  <path d="M14 5v14" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>מערכות לריהוט</strong></span>
+            </button>
+          </section>
+
+          <section class="category-group">
+            <button class="category-link category-main system-tab" type="button" data-system="industrial">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v3" />
+                  <path d="M12 18v3" />
+                  <path d="M3 12h3" />
+                  <path d="M18 12h3" />
+                  <path d="m5.6 5.6 2.1 2.1" />
+                  <path d="m16.3 16.3 2.1 2.1" />
+                  <path d="m18.4 5.6-2.1 2.1" />
+                  <path d="m7.7 16.3-2.1 2.1" />
+                </svg>
+              </span>
+              <span class="category-text"><strong>פרופילים תעשייתיים</strong></span>
+            </button>
+          </section>
+
+        </aside>
+
+        <main class="content" id="system-content" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <script>
+      const assets = {
+        ft50Hero: "public/tech/ft50-facade-hero.png",
+        ft50Profile: "public/tech/profiles/ft-50-profile.jpg",
+        w50Profile: "public/tech/profiles/w-50-profile.jpg",
+        wt60Profile: "public/tech/profiles/wt-60-profile.jpg",
+        wt70Profile: "public/tech/profiles/wt-70-profile.jpg",
+        c60Profile: "public/tech/profiles/c-60-profile.jpg",
+        aldoxProfile: "public/tech/profiles/aldox-profile.jpg",
+        s34Profile: "public/tech/profiles/s-34-profile.jpg",
+        hst60Profile: "public/tech/profiles/hst-60-profile.jpg",
+        windowsHero: "public/tech/window-systems-hero.png",
+        slidingHero: "public/tech/sliding-minimal-hero.png",
+        balconiesHero: "public/tech/balconies-hero.png",
+        balconiesProfile: "public/tech/profiles/balconies-profile.jpg",
+        railingsHero: "public/tech/railings-hero.png",
+        railingsProfile: "public/tech/profiles/railings-profile.jpg",
+        facade: "public/tech/architectural-systems.png",
+        furniture: "public/tech/interior-furniture-systems.png",
+        furnitureProfile: "public/tech/profiles/furniture-profile.jpg",
+        industrial: "public/tech/industrial-profiles.png",
+        industrialProfile: "public/tech/profiles/industrial-profile.jpg",
+        baku: "public/projects/project-baku-customs-clean.png",
+        hilton: "public/projects/project-hilton-all-projects.png",
+        fizuli: "public/projects/project-fizuli-desktop.png",
+        trylon: "public/projects/project-trylon-all-projects.jpg",
+      };
+
+      const catalogs = {
+        ft50: "public/tech/catalogs/ft-50.pdf",
+        w50: "public/tech/catalogs/w-50.pdf",
+        wt60: "public/tech/catalogs/wt-60.pdf",
+        wt70: "public/tech/catalogs/wt-70.pdf",
+        c60: "public/tech/catalogs/c-60.pdf",
+        aldox: "public/tech/catalogs/aldox.pdf",
+        s34: "public/tech/catalogs/s-34.pdf",
+        hst60: "public/tech/catalogs/hst-60.pdf",
+        balcony: "public/tech/catalogs/balcony.pdf",
+        railings: "public/tech/catalogs/railings.pdf",
+        furniture: "public/tech/catalogs/furniture.pdf",
+        industrial: "public/tech/catalogs/industrial-profiles.pdf",
+      };
+
+      const systems = {
+        ft50: {
+          category: "מערכות חזית",
+          code: "FT-50",
+          description:
+            "מערכת חזית מתקדמת עם מגוון פתרונות טכניים ואסתטיים לפרויקטים אדריכליים.",
+          profileTitle: "FT-50",
+          bullets: [
+            "מגוון אפשרויות חיפוי דקורטיבי וסיליקון מבני, כולל פרופילים סטנדרטיים מיוחדים, פינות ופתרונות חזית בהתאמה אסתטית גבוהה במיוחד.",
+            "עומק הפרופיל: מינימום 50 מ״מ, מקסימום 230 מ״מ.",
+            "ביצועי ניקוז מים ואוורור מיטביים הודות לתעלת ניקוז ועיבוי ייעודית.",
+            "מתאים למבנים בגובה של עד 100 מטר.",
+            "מתאים לזיגוג בעובי 6–50 מ״מ.",
+            "אטמי EPDM איכותיים בכל המערכת להבטחת עמידות ואורך חיים גבוה.",
+            "פתרונות פרקטיים ואמינים לפרטי חיבור והתקנה.",
+            "מוליכות תרמית (Uf): ‏6.8 W/m²K.",
+          ],
+          image: assets.ft50Hero,
+          detailImage: assets.ft50Profile,
+          catalog: catalogs.ft50,
+        },
+        w50: {
+          category: "מערכות חלונות ודלתות",
+          code: "W-50",
+          heroCode: "",
+          description:
+            "מערכת חלונות אלומיניום מדויקת למבנים מודרניים, עם קווי פרופיל נקיים, אטימות גבוהה וגמישות תכנונית עבור מגוון פתחים אדריכליים.",
+          image: assets.windowsHero,
+          detailImage: assets.facade,
+          profiles: [
+            {
+              code: "W-50",
+              title: "W-50",
+              description:
+                "פרופיל חלונות אלומיניום מדויק למבנים מודרניים, עם קווי מסגרת נקיים, אטימות גבוהה וגמישות תכנונית למגוון פתחים.",
+              bullets: [
+                "רוחב מסגרת: 64 מ״מ.",
+                "רוחב כנף: 69 מ״מ.",
+                "עובי דופן הפרופיל: 1.4–1.8 מ״מ.",
+                "הרכבה פשוטה והתאמה מלאה לצרכים בהתאם לתקן האירופאי ולתעלות האביזרים הייעודיות.",
+                "תעלות פרימטר מתאימות לצירי 9 מ״מ ולמערכת פתחי הזזה ברוחב 20 מ״מ.",
+                "כלל האטמים במערכת מסוג EPDM לעמידות ואטימה מיטבית.",
+                "מתאים לזיגוג בעובי 17–26 מ״מ.",
+                "כולל אטם אמצעי לשיפור האטימה בפני מים ואבק.",
+                "חיבורי פינה פרקטיים ומדויקים באמצעות זווית חיבור ופין ייעודי.",
+                "מערכת נעילה היקפית ויעילה לחלונות ודלתות הזזה.",
+                "אפשרות ליצור חלונות ודלתות פונקציונליים באמצעות פרופילים ייעודיים, בזוויות סטנדרטיות ומיוחדות.",
+              ],
+              image: assets.w50Profile,
+              catalog: catalogs.w50,
+            },
+            {
+              code: "WT-60",
+              title: "WT-60",
+              description:
+                "מערכת חלונות ודלתות מודולרית עם עומק פרופיל משופר, בידוד יציב ופתרונות זיגוג מתקדמים לפרויקטים בקנה מידה רחב.",
+              bullets: [
+                "רוחב מסגרת: 60 מ״מ.",
+                "רוחב כנף: 69 מ״מ.",
+                "עובי דופן הפרופיל: 1.4–1.8 מ״מ.",
+                "שבירת גשר תרמי: 18 מ״מ.",
+                "מוליכות תרמית Uf = 3.39 W/m²K.",
+                "הרכבה פשוטה והתאמה מלאה לאביזרים בהתאם לתקן האירופאי ולתעלת האביזרים הייעודית.",
+                "תעלת פרימטר מתאימה לציר 9 מ״מ ולמערכת פרזול במרחק 20 מ״מ.",
+                "לאטימה ועמידות גבוהה EPDM כלל המבודדים עשויים פוליאמיד, וכל האטמים במערכת מסוג.",
+                "מתאים לזיגוג בעובי 10–30 מ״מ.",
+                "כולל אטם אמצעי לשיפור האטימה בפני מים ואבק.",
+                "חיבורי פינה מדויקים ועמידים באמצעות זווית חיבור ופין ייעודי.",
+                "מערכת בטוחה ויעילה לניקוז מים ואוורור.",
+                "אפשרות ליצור חלונות ודלתות פונקציונליים באמצעות פרופילים ייעודיים, בזוויות סטנדרטיות ומיוחדות.",
+              ],
+              image: assets.wt60Profile,
+              catalog: catalogs.wt60,
+            },
+            {
+              code: "WT-70",
+              title: "WT-70",
+              description:
+                "פרופיל תרמי רחב לביצועים אקוסטיים ותרמיים גבוהים, מתאים למבני מגורים, מלונאות ופרויקטים עם דרישות תקן גבוהות.",
+              bullets: [
+                "רוחב מסגרת: 74 מ״מ.",
+                "רוחב כנף: 89 מ״מ.",
+                "עובי דופן הפרופיל: 1.4–1.8 מ״מ.",
+                "שבירת גשר תרמי: 18 מ״מ.",
+                "מוליכות תרמית Uf = 5.35 W/m²K.",
+                "הרכבה פשוטה והתאמה מלאה לאביזרים בהתאם לתקן האירופאי ולתעלת האביזרים הייעודית.",
+                "תעלת פרימטר מתאימה לציר 9 מ״מ ולמערכת פרזול במרחק 20 מ״מ.",
+                "לאטימה ועמידות גבוהה EPDM כלל המבודדים עשויים פוליאמיד, וכל האטמים במערכת מסוג.",
+                "מתאים לזיגוג בעובי 17–37 מ״מ.",
+                "כולל אטם אמצעי לשיפור האטימה בפני מים ואבק.",
+                "חיבורי פינה מדויקים באמצעות זוויות חיבור ופין ייעודי.",
+                "מערכת בטוחה ויעילה לניקוז מים ואוורור.",
+                "אפשרות ליצור חלונות ודלתות פונקציונליים באמצעות פרופילים ייעודיים, בזוויות סטנדרטיות ומיוחדות.",
+              ],
+              image: assets.wt70Profile,
+              catalog: catalogs.wt70,
+            },
+            {
+              code: "C-60",
+              title: "C-60",
+              description:
+                "מערכת פתחים קומפקטית ונקייה עם פתרונות חיבור מדויקים, מיועדת לשילוב חלונות ודלתות בקווים אדריכליים מאוזנים.",
+              bullets: [
+                "רוחב מסגרת: 60 מ״מ.",
+                "רוחב כנף: 66 מ״מ.",
+                "עובי דופן הפרופיל: 1.5–2 מ״מ.",
+                "הרכבה פשוטה והתאמה מלאה לאביזרים באמצעות תעלת אביזרים בהתאם לתקן האירופאי.",
+                "מתאים לזיגוג בעובי 8–30 מ״מ.",
+                "כולל אטם אמצעי לשיפור האטימה בפני מים ואבק.",
+                "חיבורי פינה באמצעות זווית חיבור ייעודית לקבלת חיבור מדויק ועמיד.",
+                "מערכת בטוחה ויעילה לניקוז מים ואוורור.",
+              ],
+              image: assets.c60Profile,
+              catalog: catalogs.c60,
+            },
+            {
+              code: "Aldox",
+              title: "מערכת Aldox",
+              description:
+                "פתרון פרופיל אלומיניום מתקדם למפתחי חלונות ודלתות, עם דגש על תפעול נוח, מראה מינימלי והתאמה לפרטי ביצוע מורכבים.",
+              bullets: [
+                "רוחב מסגרת: 41–90 מ״מ.",
+                "רוחב כנף: 59–93 מ״מ.",
+                "עובי דופן הפרופיל: 1.2–1.8 מ״מ.",
+                "הרכבה פשוטה והתאמה מלאה לאביזרים באמצעות תעלת אביזרים בהתאם לתקן האירופאי.",
+                "מתאים לזיגוג בעובי 8–30 מ״מ.",
+                "כולל אטם אמצעי לשיפור האטימה בפני מים ואבק.",
+                "חיבורי פינה באמצעות זווית חיבור ייעודית לקבלת חיבור מדויק ועמיד.",
+                "מערכת בטוחה ויעילה לניקוז מים ואוורור.",
+              ],
+              image: assets.aldoxProfile,
+              catalog: catalogs.aldox,
+            },
+          ],
+        },
+        wt60: {
+          category: "מערכות חלונות ודלתות",
+          code: "WT-60",
+          description:
+            "מערכת מודולרית לחלונות ודלתות עם שילוב בין חוזק מבני, דיוק הנדסי ופתרונות זיגוג מתקדמים עבור פרויקטים בקנה מידה רחב.",
+          image: assets.facade,
+          detailImage: assets.wt60Profile,
+          catalog: catalogs.wt60,
+        },
+        wt70: {
+          category: "מערכות זכוכית ומרפסות",
+          code: "WT-70",
+          heroCode: "",
+          description:
+            "פתרונות זכוכית ומרפסות לפרויקטים מודרניים, עם קווי אלומיניום נקיים, שקיפות גבוהה, עמידות מדויקת והתאמה מלאה למבני מגורים יוקרתיים.",
+          bulletIntro:
+            "מערכות זכוכית למרפסות משלבות עיצוב מודרני, חדירת אור טבעי ונוחות שימוש גבוהה. מערכת הזיגוג ללא מסגרת מעניקה מראה נקי ויוקרתי, קלה לניקוי ומתאימה לשימוש יומיומי נוח ובטוח. בנוסף, קיימת אפשרות לשילוב מערכות וילון והצללה בהתאם לצורך.",
+          bulletHeading: "יתרונות מערכת זכוכית למרפסת:",
+          ordered: true,
+          bullets: [
+            "מעניקה למרפסת מראה אסתטי, מודרני ויוקרתי.",
+            "מספקת הגנה מפני גשם, רוח, אבק ותנאי מזג אוויר שונים.",
+            "מאפשרת ליהנות מהמרפסת לאורך כל עונות השנה.",
+            "יוצרת תחושת מרחב פתוח עם מראה נקי ומרשים.",
+            "שימוש בזכוכית בטיחותית המסייעת במניעת התפזרות לרסיסים במקרה של שבר.",
+          ],
+          image: assets.balconiesHero,
+          detailImage: assets.balconiesProfile,
+          catalog: catalogs.balcony,
+        },
+        s34: {
+          category: "מערכות הזזה",
+          code: "S-34",
+          heroCode: "Sliding",
+          description:
+            "מערכת הזזה מינימליסטית עם קווי מבט דקים, תנועה חלקה ופתרונות פתיחה רחבים לחללי מגורים, מרפסות ושטחי אירוח מודרניים.",
+          image: assets.slidingHero,
+          detailImage: assets.s34Profile,
+          profiles: [
+            {
+              code: "S-34",
+              title: "S-34",
+              description:
+                "מערכת הזזה מינימליסטית עם קווי מבט דקים, תנועה חלקה ופתרונות פתיחה רחבים לחללי מגורים, מרפסות ושטחי אירוח מודרניים.",
+              bullets: [
+                "כושר נשיאה של עד 80 ק״ג לכנף ועד 120 ק״ג בשימוש ב-4 גלגלים.",
+                "אפשרות לייצור דלתות הזזה עם פרופיל אחיד לקבלת מראה נקי ומודרני.",
+                "שימוש נוח ויעיל באמצעות אביזרי מערכת ייעודיים.",
+                "מאפשר ייצור דלתות בגבהים בזכות פרופילים מחוזקים.",
+              ],
+              image: assets.s34Profile,
+              catalog: catalogs.s34,
+            },
+            {
+              code: "HST-60",
+              title: "HST-60",
+              description:
+                "מערכת הרמה-הזזה לפרופילים גדולים וזכוכיות רחבות, המאפשרת פתחים נדיבים תוך שמירה על יציבות, אטימות ונוחות תפעול.",
+              bullets: [
+                "מערכת הרמה והזזה (Lift & Slide).",
+                "כושר נשיאה של 200–300 ק״ג.",
+                "אפשרות לייצור דלתות הרמה והזזה וכן דלתות הזזה רגילות באמצעות אותו פרופיל.",
+                "אטמים קומפוזיטיים ו-EPDM לשיפור האטימה בפני אבק ומים.",
+                "שימוש נוח ויעיל באמצעות אביזרי מערכת ייעודיים.",
+                "אפשרות לייצור דלתות גדולות במיוחד, עד גובה של כ-3 מטרים, בזכות פרופילים מחוזקים.",
+                "מערכת הזזה חלקה ופשוטה לתפעול.",
+                "כושר נשיאה של עד 80 ק״ג לכנף ועד 120 ק״ג בשימוש ב-4 גלגלים.",
+                "אפשרות לייצור דלתות הרמה והזזה ודלתות הזזה רגילות באותו קו עיצובי.",
+                "מאפשר ייצור דלתות בגבהים בזכות פרופילים מחוזקים.",
+              ],
+              image: assets.hst60Profile,
+              catalog: catalogs.hst60,
+            },
+          ],
+        },
+        hst60: {
+          category: "מערכת HST",
+          code: "HST-60",
+          description:
+            "מערכת הרמה-הזזה לפרופילים גדולים וזכוכיות רחבות, המאפשרת פתחים נדיבים תוך שמירה על יציבות, אטימות ונוחות תפעול.",
+          image: assets.facade,
+          detailImage: assets.hst60Profile,
+          catalog: catalogs.hst60,
+        },
+        railings: {
+          category: "מעקות",
+          code: "RAILINGS",
+          description:
+            "מערכות מעקה אלומיניום וזכוכית למרפסות, מדרגות ופתחים אדריכליים, עם קווים נקיים, עמידות גבוהה והתאמה מדויקת לפרטי הביצוע בפרויקט.",
+          ordered: true,
+          bullets: [
+            "מעניקים למבנה מראה יוקרתי ומודרני ומשדרגים אזורים כמו מדרגות, מרפסות, טרסות ובריכות שחייה.",
+            "בזכות עמידות גבוהה ותחזוקה מינימלית מלבד ניקוי בסיסי, המעקות מספקים שימוש אמין לאורך שנים והפכו לחלק בלתי נפרד מהבנייה המודרנית.",
+            "עמידים בפני חלודה וקורוזיה.",
+            "משלבים חוזק ועמידות לצד משקל קל, מבלי להעמיס על המבנה.",
+            "מציעים מגוון רחב של פתרונות עיצוב והתאמה אישית בהתאם לאופי ולסגנון של כל פרויקט.",
+            "מתאימים לשימוש פנימי וחיצוני כאחד.",
+            "ידידותיים לסביבה הודות לאפשרות למחזור ושימוש חוזר בחומרים.",
+          ],
+          image: assets.railingsHero,
+          detailImage: assets.railingsProfile,
+          catalog: catalogs.railings,
+        },
+        furniture: {
+          category: "מערכות ריהוט",
+          code: "INTERIOR",
+          description:
+            "פרופילי אלומיניום לריהוט הם פתרון דקורטיבי ופונקציונלי המשמש לייצור רהיטים ואלמנטים מעוצבים מחומרים שונים כגון עץ, MDF, אלומיניום ופלסטיק.",
+          profileTitle: "מידות ומאפיינים של פרופילי אלומיניום לריהוט",
+          bullets: [
+            "פרופילי אלומיניום לריהוט הם פתרון דקורטיבי ופונקציונלי המשמש לייצור רהיטים ואלמנטים מעוצבים מחומרים שונים כגון עץ, MDF, אלומיניום ופלסטיק.",
+            "פרופילי אלומיניום לריהוט נמצאים בשימוש רחב בתעשיית הריהוט והעיצוב המודרני.",
+            "חברת Alufar משתתפת בתערוכות מובילות בתחום האלומיניום בטורקיה וברחבי העולם.",
+            "קיימים סוגים רבים של פרופילי אלומיניום לריהוט, בהתאם לייעוד, לעיצוב ולאופן השימוש.",
+            "ניתן לחלק את פרופילי האלומיניום לפי סוג הגימור, כגון אלומיניום אנודייז ואלומיניום בגימורים שונים נוספים.",
+            "בנוסף, הפרופילים מסווגים לפי תחומי השימוש והתעשיות בהן הם מיושמים.",
+            "האלומיניום נחשב לחומר קל משקל אך חזק ועמיד, ולכן פרופילי אלומיניום הפכו לפתרון פופולרי ונפוץ בתחום הריהוט והעיצוב.",
+          ],
+          image: assets.furniture,
+          detailImage: assets.furnitureProfile,
+          catalog: catalogs.furniture,
+        },
+        industrial: {
+          category: "פרופילים תעשייתיים",
+          code: "PROFILES",
+          description:
+            "פרופילי אלומיניום סטנדרטיים הם מהסוגים הנפוצים ביותר בשימוש בתעשייה.",
+          profileTitle: "פרופילים תעשייתיים",
+          bullets: [
+            "פרופילי אלומיניום סטנדרטיים הם מהסוגים הנפוצים ביותר בשימוש בתעשייה.",
+            "הצורות המרכזיות של הפרופילים כוללות: פרופילים מרובעים, עגולים ופרופילים עגולים חלולים.",
+            "פרופילים אלו נמצאים בשימוש במגוון רחב של תחומים ותעשיות בהם נדרשים פתרונות אלומיניום פונקציונליים ועמידים.",
+          ],
+          image: assets.industrial,
+          detailImage: assets.industrialProfile,
+          catalog: catalogs.industrial,
+        },
+      };
+
+      const featureIcons = {
+        thermal: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 6v22"/><path d="M18 10h12"/><path d="M18 18h12"/><path d="M24 28a8 8 0 1 1-5.7 2.4"/><path d="M24 36v-8"/></svg>`,
+        water: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 6s11 12 11 22a11 11 0 0 1-22 0C13 18 24 6 24 6Z"/><path d="M31 30a7 7 0 0 1-7 7"/><path d="M7 38h34"/></svg>`,
+        shield: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 5 39 11v12c0 10-6.5 16.5-15 20C15.5 39.5 9 33 9 23V11l15-6Z"/><path d="m17 24 5 5 10-12"/></svg>`,
+        design: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M10 18 24 9l14 9v15L24 41 10 33V18Z"/><path d="M24 9v32"/><path d="M10 18l14 8 14-8"/><circle cx="10" cy="18" r="2"/><circle cx="38" cy="18" r="2"/><circle cx="24" cy="41" r="2"/></svg>`,
+        eco: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 40V25"/><path d="M24 25c-9 0-14-5-15-16 11 1 16 6 15 16Z"/><path d="M25 29c8 0 13-5 14-15-10 1-15 6-14 15Z"/><path d="M12 40h24"/></svg>`,
+        tools: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="m30 8 10 10-7 7-4-4-14 14-7-7 14-14-4-4 7-7Z"/><path d="m33 25 8 8-8 8-8-8"/><path d="m16 22 10 10"/></svg>`,
+      };
+
+      const fileIcon = (type) => `
+        <svg class="file-icon ${type === "dwg" ? "blue" : ""}" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+          <path d="M14 5h14l8 8v30H14V5Z"/>
+          <path d="M28 5v9h8"/>
+          <rect x="10" y="22" width="26" height="13" rx="2"/>
+          <text x="23" y="31" text-anchor="middle" font-size="8" fill="currentColor" stroke="none">${type === "dwg" ? "DWG" : "PDF"}</text>
+        </svg>
+      `;
+
+      const drawingSvg = `
+        <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="360" fill="#fff"/>
+          <g fill="none" stroke="#202020" stroke-width="2.1">
+            <path d="M140 52h210v48H247v160h103v48H140v-48h82V100h-82Z"/>
+            <path d="M210 60v248M280 60v248M140 150h210M140 212h210"/>
+            <path d="M222 100c18 24 42 24 58 0M222 260c18-24 42-24 58 0"/>
+          </g>
+          <g stroke="#7f7f7f" stroke-width="1.4" fill="none">
+            <path d="M110 40v280M110 40h30M110 320h30"/>
+            <path d="M130 40h240M130 320h240"/>
+            <path d="M375 52v256"/>
+          </g>
+          <g fill="#303030" font-family="Arial" font-size="18">
+            <text x="93" y="185" transform="rotate(-90 93 185)">135</text>
+            <text x="238" y="34">50</text>
+            <text x="388" y="185" transform="rotate(-90 388 185)">50</text>
+          </g>
+        </svg>
+      `;
+
+      const features = [
+        { icon: "thermal", title: "בידוד תרמי גבוה", text: "עמיד בתקן אירופאי" },
+        { icon: "water", title: "אטימות גבוהה", text: "מים, אוויר ורוח" },
+        { icon: "shield", title: "עמידות ואמינות", text: "חומרים באיכות גבוהה" },
+        { icon: "design", title: "גמישות עיצובית", text: "מגוון פתרונות וחיפויים" },
+        { icon: "eco", title: "ידידותי לסביבה", text: "אלומיניום בר קיימא" },
+        { icon: "tools", title: "קלות התקנה", text: "מערכת מודולרית" },
+      ];
+
+      const docs = [
+        ["pdf", "קטלוג מערכת", "FT-50 Technical Catalog", "PDF • 8.4 MB"],
+        ["pdf", "פרטי מערכת", "System Details", "PDF • 3.1 MB"],
+        ["pdf", "חתכים טכניים", "Technical Sections", "PDF • 5.7 MB"],
+        ["dwg", "שרטוטים DWG", "FT-50 Drawings", "DWG • 12.6 MB"],
+      ];
+
+      const gallery = [assets.baku, assets.hilton, assets.facade, assets.fizuli, assets.trylon];
+
+      function renderSystem(key) {
+        const data = systems[key] || systems.ft50;
+        const code = data.code;
+        const initialProfile = data.profiles ? data.profiles[0] : {
+          code,
+          title: data.profileTitle || data.category,
+          description: data.description,
+          bulletIntro: data.bulletIntro,
+          bulletHeading: data.bulletHeading,
+          ordered: data.ordered,
+          bullets: data.bullets,
+          image: data.detailImage,
+          catalog: data.catalog,
+        };
+        document.title = `ALUFAR Israel | ${data.category} ${code}`;
+        const renderProfileDescription = (profile) => {
+          if (!profile.bullets) {
+            return `<p id="profile-description">${profile.description}</p>`;
+          }
+          const listTag = profile.ordered ? "ol" : "ul";
+          return `
+            <div id="profile-description" class="profile-description-block">
+              ${profile.bulletIntro ? `<p>${profile.bulletIntro}</p>` : ""}
+              ${profile.bulletHeading ? `<strong>${profile.bulletHeading}</strong>` : ""}
+              <${listTag}>${profile.bullets.map((item) => `<li>${item}</li>`).join("")}</${listTag}>
+            </div>
+          `;
+        };
+
+        document.getElementById("system-content").innerHTML = `
+          <section class="hero-card hero-card-${key}">
+            <img src="${data.image}" alt="${data.category} ${code}" />
+            <div class="hero-copy">
+              <p class="kicker">ALUFAR TECHNICAL LIBRARY</p>
+              <h1 class="hero-title">${data.category}${data.heroCode !== "" ? `<span class="system-code">${data.heroCode || code}</span>` : ""}</h1>
+              <p>${data.description}</p>
+            </div>
+          </section>
+
+          ${data.profiles ? `
+            <nav class="profile-tabs" aria-label="בחירת פרופיל">
+              ${data.profiles.map((profile, index) => `
+                <button class="profile-tab${index === 0 ? " is-active" : ""}" type="button" data-profile-index="${index}">
+                  ${profile.title}
+                </button>
+              `).join("")}
+            </nav>
+          ` : ""}
+
+          <section class="profile-overview" aria-label="פרופיל מערכת">
+            <figure class="profile-visual">
+              <img id="profile-image" src="${initialProfile.image}" alt="פרופיל ${initialProfile.title}" loading="lazy" />
+            </figure>
+            <div class="profile-copy">
+              <p class="kicker">SYSTEM PROFILE</p>
+              <h2 id="profile-title">${initialProfile.title}</h2>
+              ${renderProfileDescription(initialProfile)}
+              <a id="profile-download" class="download-button" href="${initialProfile.catalog || "#"}" ${initialProfile.catalog ? 'target="_blank" rel="noopener"' : ""} aria-label="פתיחת קטלוג">
+                <span id="profile-download-label">${initialProfile.code === "INTERIOR" || initialProfile.code === "PROFILES" ? "פתיחת קטלוג PDF" : `פתיחת קטלוג ${initialProfile.code} PDF`}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M12 11v7"/><path d="m9 15 3 3 3-3"/></svg>
+              </a>
+            </div>
+          </section>
+        `;
+
+        if (data.profiles) {
+          const image = document.getElementById("profile-image");
+          const title = document.getElementById("profile-title");
+          const download = document.getElementById("profile-download");
+          const downloadLabel = document.getElementById("profile-download-label");
+
+          document.querySelectorAll(".profile-tab").forEach((button) => {
+            button.addEventListener("click", () => {
+              const profile = data.profiles[Number(button.dataset.profileIndex)] || data.profiles[0];
+              document.querySelectorAll(".profile-tab").forEach((item) => item.classList.remove("is-active"));
+              button.classList.add("is-active");
+              image.src = profile.image;
+              image.alt = `פרופיל ${profile.title}`;
+              title.textContent = profile.title;
+              document.getElementById("profile-description").outerHTML = renderProfileDescription(profile);
+              downloadLabel.textContent = `פתיחת קטלוג ${profile.code} PDF`;
+              if (profile.catalog) {
+                download.href = profile.catalog;
+                download.setAttribute("target", "_blank");
+                download.setAttribute("rel", "noopener");
+              } else {
+                download.href = "#";
+                download.removeAttribute("target");
+                download.removeAttribute("rel");
+              }
+            });
+          });
+        }
+
+      }
+
+      const hashSystemMap = {
+        architectural: "ft50",
+        ft50: "ft50",
+        w50: "w50",
+        wt60: "w50",
+        "wt70-profile": "w50",
+        c60: "w50",
+        aldox: "w50",
+        s34: "s34",
+        hst60: "s34",
+        wt70: "wt70",
+        railings: "railings",
+        furniture: "furniture",
+        industrial: "industrial",
+      };
+
+      const hashProfileMap = {
+        wt60: 1,
+        "wt70-profile": 2,
+        c60: 3,
+        aldox: 4,
+        hst60: 1,
+      };
+
+      function selectSystem(key, shouldScroll = true, profileIndex = null) {
+        const selectedKey = key || "ft50";
+        document.querySelectorAll(".system-tab").forEach((item) => {
+          item.classList.toggle("is-active", item.dataset.system === selectedKey);
+        });
+        renderSystem(selectedKey);
+        if (profileIndex !== null) {
+          document.querySelector(`.profile-tab[data-profile-index="${profileIndex}"]`)?.click();
+        }
+        if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".system-tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          selectSystem(button.dataset.system);
+        });
+      });
+
+      const topbar = document.querySelector(".topbar");
+      const menuToggle = document.querySelector("[data-menu-toggle]");
+      if (topbar && menuToggle) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = topbar.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        topbar.querySelectorAll(".desktop-nav a").forEach((item) => {
+          item.addEventListener("click", () => {
+            topbar.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      const initialHash = window.location.hash.replace("#", "");
+      selectSystem(hashSystemMap[initialHash] || "ft50", false, hashProfileMap[initialHash] ?? null);
+    </script>
+  </body>
+</html>

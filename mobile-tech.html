@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALUFAR ISRAEL | Technical Library</title>
+  <meta name="description" content="ALUFAR Israel - ספריית מערכות וקטלוגים טכניים." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#F5F2EC;
+      --graphite:#1F1F1F;
+      --gold:#B89B6A;
+      --gold-soft:#D6B77C;
+      --charcoal:#111214;
+      --sans:"Inter", Arial, sans-serif;
+      --serif:"Cormorant Garamond", Georgia, serif;
+    }
+    *{box-sizing:border-box}
+    html{background:#0b0d0f;scroll-behavior:smooth}
+    body{min-height:100vh;margin:0;font-family:var(--sans);color:#f7f4ed;background:linear-gradient(rgba(8,10,11,.52),rgba(8,10,11,.76)),url("public/tech/block-background.png") center/cover fixed no-repeat}
+    body.tech-view-architectural{background:linear-gradient(180deg,rgba(5,6,8,.28) 0%,rgba(5,6,8,.5) 42%,rgba(5,6,8,.9) 100%),url("public/tech/mobile/architectural-page-bg.png") center top/cover fixed no-repeat}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img{display:block;max-width:100%}
+    .site-header{position:sticky;top:0;z-index:10;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#F7F1E7;background:linear-gradient(180deg,rgba(5,6,8,.88),rgba(5,6,8,.36),rgba(5,6,8,0));backdrop-filter:blur(10px);direction:ltr}
+    .brand{display:inline-flex;align-items:baseline;gap:8px;font-size:14px;font-weight:800;letter-spacing:.34em;white-space:nowrap}
+    .brand span:last-child{letter-spacing:.16em;color:var(--gold)}
+    .home-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid rgba(214,183,124,.3);border-radius:999px;color:var(--gold-soft);font-size:13px;font-weight:800;direction:rtl}
+    main{padding:22px 0 42px}
+    .systems-head{padding:0 22px 30px;text-align:center}
+    body.tech-view-architectural .systems-head{display:none}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;direction:ltr}
+    h1{margin:16px 0 12px;font-family:var(--serif);font-size:clamp(42px,12vw,58px);line-height:.95;font-weight:500;color:#fff}
+    .systems-head p{margin:0;color:rgba(245,242,236,.74);font-size:16px;line-height:1.75}
+    .mobile-tech-catalog{display:block;padding:0 0 6px;direction:rtl}
+    .mobile-tech-top{display:none}
+    .mobile-tech-back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(214,183,124,.26);border-radius:999px;padding:9px 13px;background:rgba(10,10,10,.34);color:var(--gold);font-size:13px;font-weight:800}
+    .mobile-tech-back[hidden]{visibility:hidden}
+    .mobile-tech-crumb{color:rgba(245,242,236,.72);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;direction:ltr}
+    .mobile-tech-view{display:none;animation:mobileTechIn .28s ease both}
+    .mobile-tech-view.is-active{display:block}
+    @keyframes mobileTechIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .mobile-tech-stack{direction:ltr;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:0 18px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mobile-tech-stack::-webkit-scrollbar{display:none}
+    .mobile-tech-card{position:relative;flex:0 0 calc(100vw - 56px);min-height:370px;display:block;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(214,183,124,.2);border-radius:20px;background:#101111;color:#f7f4ed;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:0;text-align:inherit;appearance:none;direction:rtl}
+    .mobile-tech-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84}
+    .mobile-tech-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,12,.08) 0%,rgba(7,10,12,.24) 42%,rgba(7,10,12,.94) 100%)}
+    .mobile-tech-card-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:24px;text-align:right}
+    .mobile-tech-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 0 16px auto;border:1px solid rgba(214,183,124,.32);border-radius:999px;color:var(--gold);background:rgba(8,8,8,.36)}
+    .mobile-tech-icon svg{width:22px;height:22px;stroke-width:1.45}
+    .mobile-tech-card h2{margin:0;color:#fff;font-family:var(--sans);font-size:32px;line-height:1.05;font-weight:600}
+    .mobile-tech-arrow{display:inline-flex;margin-top:22px;color:var(--gold);font-size:26px;direction:ltr}
+    .mobile-tech-dots{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 4px;direction:ltr}
+    .mobile-tech-dot{width:38px;height:4px;border:0;border-radius:999px;background:rgba(245,242,236,.28);padding:0;transition:.25s ease}
+    .mobile-tech-dot.is-active{background:var(--gold);width:58px}
+    .mobile-tech-list{display:grid;gap:12px;padding:0 18px}
+    .mobile-tech-list-card{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;width:100%;min-height:98px;padding:10px;border:1px solid rgba(214,183,124,.18);border-radius:14px;background:rgba(0,0,0,.3);color:#f7f4ed;box-shadow:0 14px 42px rgba(0,0,0,.16);text-align:inherit;appearance:none;backdrop-filter:blur(14px)}
+    .mobile-tech-list-card img{width:96px;height:78px;border-radius:10px;object-fit:cover}
+    .mobile-tech-list-card strong{display:block;color:#fff;font-size:19px;line-height:1.2;font-weight:700}
+    .mobile-tech-list-card span{color:var(--gold);font-size:22px;direction:ltr}
+    .architectural-view{margin-top:-124px}
+    .architectural-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+    .architectural-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2}
+    .architectural-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,4,5,.14) 0%,rgba(3,4,5,.32) 42%,rgba(3,4,5,.88) 100%),radial-gradient(circle at 72% 30%,rgba(214,183,124,.16),transparent 34%)}
+    .architectural-hero-copy{width:100%;padding:150px 22px 34px;text-align:right}
+    .architectural-hero-copy .eyebrow{display:block;margin-bottom:14px;color:var(--gold-soft)}
+    .architectural-hero-copy h2{margin:0;color:#fff;font-family:var(--serif);font-size:clamp(50px,14vw,70px);font-weight:500;line-height:.92}
+    .architectural-hero-copy p{margin:18px 0 0;color:rgba(245,242,236,.78);font-size:16px;line-height:1.75}
+    .architectural-list{display:grid;gap:12px;padding:22px 18px 4px;background:linear-gradient(180deg,rgba(5,6,8,.88),rgba(5,6,8,.72) 46%,rgba(5,6,8,.24))}
+    .architectural-card{position:relative;min-height:112px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;overflow:hidden;border:1px solid rgba(214,183,124,.24);border-radius:15px;background:linear-gradient(135deg,rgba(18,18,17,.9),rgba(6,7,8,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 16px 42px rgba(0,0,0,.22);backdrop-filter:blur(16px);direction:ltr}
+    .architectural-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,rgba(214,183,124,.12),transparent 38%,rgba(255,255,255,.035));pointer-events:none}
+    .architectural-card-copy{position:relative;z-index:1;direction:rtl;text-align:right;padding:16px 16px 16px 0}
+    .architectural-card-meta{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-bottom:8px;color:rgba(214,183,124,.82);font-size:11px;font-weight:800;letter-spacing:.08em;direction:ltr}
+    .architectural-card-icon{width:22px;height:22px;display:grid;place-items:center;border:1px solid rgba(214,183,124,.35);border-radius:999px;color:var(--gold-soft);background:rgba(214,183,124,.08)}
+    .architectural-card-icon svg{width:13px;height:13px;stroke-width:1.6}
+    .architectural-card-title{display:block;color:#fff;font-size:20px;line-height:1.12;font-weight:700}
+    .architectural-card-subtitle{display:block;margin-top:6px;color:rgba(245,242,236,.62);font-size:12.5px;line-height:1.35}
+    .architectural-card-image{position:relative;z-index:1;width:112px;height:88px;margin:11px 0;border-radius:11px;overflow:hidden;background:#111}
+    .architectural-card-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.04)}
+    .architectural-card-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0))}
+    .architectural-card-arrow{display:none}
+    .mobile-tech-systems{display:grid;gap:12px;padding:0 18px}
+    .mobile-system-card{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:center;min-height:112px;padding:12px;border:1px solid rgba(214,183,124,.18);border-radius:14px;background:rgba(12,13,14,.94);color:#f7f4ed}
+    .mobile-system-card img{width:104px;height:86px;object-fit:contain;border-radius:10px;background:#eef1f3}
+    .mobile-system-card strong{font-size:20px;line-height:1.2;color:#fff;direction:ltr;text-align:right}
+    .mobile-system-card span{color:var(--gold);font-size:22px;direction:ltr}
+    .mobile-tech-detail{padding:0 18px}
+    .mobile-tech-detail-card{overflow:hidden;border:1px solid rgba(214,183,124,.2);border-radius:18px;background:#101111;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .mobile-tech-detail-card > img{width:100%;height:250px;object-fit:cover}
+    .mobile-tech-detail-body{padding:24px;text-align:right}
+    .mobile-tech-detail-body h2{margin:0 0 16px;color:#fff;font-size:30px;line-height:1.05;font-weight:600}
+    .mobile-tech-detail-body p{margin:0;color:rgba(245,242,236,.76);font-size:16px;line-height:1.75}
+    .mobile-tech-detail-body ul{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;color:rgba(245,242,236,.86);font-size:15px;line-height:1.45}
+    .mobile-tech-detail-body li{display:flex;align-items:flex-start;gap:9px}
+    .mobile-tech-detail-body li:before{content:"";width:12px;height:1px;margin-top:.75em;background:var(--gold);flex:0 0 auto}
+    .mobile-tech-profile{width:100%;height:170px;margin-top:22px;object-fit:contain;border-radius:12px;background:#eef1f3}
+    .detail-hero{position:relative;min-height:min(62svh,520px);margin:0 0 22px;overflow:hidden;border-radius:18px;border:1px solid rgba(214,183,124,.2);box-shadow:0 24px 70px rgba(0,0,0,.25);background:#101111}
+    .detail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.78) 100%)}
+    .detail-copy{margin:0 0 22px;text-align:right}
+    .detail-copy h2{margin:0 0 14px;color:#fff;font-size:28px;line-height:1.08;font-weight:700}
+    .detail-copy p{margin:0 0 12px;color:rgba(245,242,236,.84);font-size:16px;line-height:1.72}
+    .detail-profile-panel{margin-top:16px;overflow:hidden;border-radius:18px;border:1px solid rgba(214,183,124,.18);background:rgba(0,0,0,.24);box-shadow:0 18px 54px rgba(0,0,0,.22);backdrop-filter:blur(10px)}
+    .detail-profile-panel img{width:100%;height:auto;min-height:280px;object-fit:contain;padding:0;background:transparent}
+    .catalog-download{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:18px;border:1px solid rgba(214,183,124,.78);border-radius:8px;background:rgba(0,0,0,.26);color:var(--gold-soft);font-size:15px;font-weight:800;text-align:center;backdrop-filter:blur(10px)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="preview.html#top"><span>ALUFAR</span> <span>ISRAEL</span></a>
+    <a class="home-link" href="preview.html#systems">חזרה</a>
+  </header>
+
+  <main>
+    <section class="systems-head">
+      <div class="eyebrow">TECHNICAL LIBRARY</div>
+      <h1 data-tech-title>מערכות וקטלוגים טכניים</h1>
+      <p data-tech-description>שער מקצועי למערכות אלומיניום, תעשייתיות ומערכות פנים וריהוט, עם מפרטים, חתכים וקטלוגים טכניים.</p>
+    </section>
+
+    <section class="mobile-tech-catalog" data-mobile-tech>
+      <div class="mobile-tech-top">
+        <button class="mobile-tech-back" type="button" data-tech-back hidden>חזרה</button>
+        <span class="mobile-tech-crumb" data-tech-crumb>Technical Library</span>
+      </div>
+
+      <div class="mobile-tech-view is-active" data-tech-view="main">
+        <div class="mobile-tech-stack">
+          <button class="mobile-tech-card" type="button" data-tech-open="architectural">
+            <img src="public/tech/architectural-systems-glass-facade.png" alt="מערכות אלומיניום">
+            <span class="mobile-tech-card-copy">
+              <span class="mobile-tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M9 20v-6h6v6"/><path d="M8 10h1"/><path d="M15 10h1"/></svg></span>
+              <h2>מערכות אלומיניום</h2>
+              <span class="mobile-tech-arrow">←</span>
+            </span>
+          </button>
+          <button class="mobile-tech-card" type="button" data-tech-open="furniture">
+            <img src="public/tech/interior-furniture-systems.png" alt="מערכות לריהוט">
+            <span class="mobile-tech-card-copy">
+              <span class="mobile-tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12V5"/><path d="M20 12V5"/><path d="M4 12h16"/><path d="M6 12v7"/><path d="M18 12v7"/><path d="M7 9h10"/></svg></span>
+              <h2>מערכות ריהוט</h2>
+              <span class="mobile-tech-arrow">←</span>
+            </span>
+          </button>
+          <button class="mobile-tech-card" type="button" data-tech-open="industrial">
+            <img src="public/tech/industrial-profiles.png" alt="פרופילים תעשייתיים">
+            <span class="mobile-tech-card-copy">
+              <span class="mobile-tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/><path d="M8 5v14"/><path d="M16 5v14"/></svg></span>
+              <h2>פרופילים תעשייתיים</h2>
+              <span class="mobile-tech-arrow">←</span>
+            </span>
+          </button>
+        </div>
+        <div class="mobile-tech-dots" data-mobile-tech-dots aria-hidden="true"></div>
+      </div>
+
+      <div class="mobile-tech-view architectural-view" data-tech-view="architectural">
+        <section class="architectural-hero" aria-label="מערכות אלומיניום">
+          <img src="public/tech/mobile/architectural-page-bg.png" alt="חזית זכוכית ואלומיניום שחור">
+          <div class="architectural-hero-copy">
+            <span class="eyebrow">ALUFAR ARCHITECTURAL SYSTEMS</span>
+            <h2>מערכות אלומיניום</h2>
+            <p>קטלוג מערכות אלומיניום מתקדמות הכולל חלונות, דלתות, חזיתות, מערכות הזזה ופתרונות למרפסות בבנייה מודרנית.</p>
+          </div>
+        </section>
+        <div class="architectural-list">
+          <a class="architectural-card" href="systems.html#ft50">
+            <span class="architectural-card-copy">
+              <span class="architectural-card-meta"><span>01</span><span class="architectural-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 21V4h12v17"/><path d="M17 9h3v12"/><path d="M8 8h2"/><path d="M12 8h2"/><path d="M8 12h2"/><path d="M12 12h2"/></svg></span></span>
+              <strong class="architectural-card-title">חזיתות</strong>
+              <span class="architectural-card-subtitle">קירות מסך ופתרונות מעטפת זכוכית</span>
+            </span>
+            <span class="architectural-card-image"><img src="public/tech/ft50-facade-hero.png" alt="חזיתות"></span>
+            <span class="architectural-card-arrow">←</span>
+          </a>
+          <a class="architectural-card" href="systems.html#w50">
+            <span class="architectural-card-copy">
+              <span class="architectural-card-meta"><span>02</span><span class="architectural-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16"/><path d="M4 12h16"/></svg></span></span>
+              <strong class="architectural-card-title">חלונות ודלתות</strong>
+              <span class="architectural-card-subtitle">מערכות פתיחה מתקדמות לבנייה מודרנית</span>
+            </span>
+            <span class="architectural-card-image"><img src="public/tech/window-systems-hero.png" alt="חלונות ודלתות"></span>
+            <span class="architectural-card-arrow">←</span>
+          </a>
+          <a class="architectural-card" href="systems.html#s34">
+            <span class="architectural-card-copy">
+              <span class="architectural-card-meta"><span>03</span><span class="architectural-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="3" width="14" height="18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span></span>
+              <strong class="architectural-card-title">מערכות הזזה</strong>
+              <span class="architectural-card-subtitle">פתרונות הזזה לקווים נקיים</span>
+            </span>
+            <span class="architectural-card-image"><img src="public/tech/sliding-minimal-hero.png" alt="מערכות הזזה"></span>
+            <span class="architectural-card-arrow">←</span>
+          </a>
+          <a class="architectural-card" href="systems.html#wt70">
+            <span class="architectural-card-copy">
+              <span class="architectural-card-meta"><span>04</span><span class="architectural-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 16h16"/><path d="M5 10h14"/><path d="M7 10v6"/><path d="M12 10v6"/><path d="M17 10v6"/></svg></span></span>
+              <strong class="architectural-card-title">מרפסות</strong>
+              <span class="architectural-card-subtitle">מרפסות בעיצוב נקי ומודרני</span>
+            </span>
+            <span class="architectural-card-image"><img src="public/tech/balconies-hero.png" alt="מרפסות"></span>
+            <span class="architectural-card-arrow">←</span>
+          </a>
+          <a class="architectural-card" href="systems.html#railings">
+            <span class="architectural-card-copy">
+              <span class="architectural-card-meta"><span>05</span><span class="architectural-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 17h16"/><path d="M6 8h12"/><path d="M8 8v9"/><path d="M12 8v9"/><path d="M16 8v9"/></svg></span></span>
+              <strong class="architectural-card-title">מעקות</strong>
+              <span class="architectural-card-subtitle">פתרונות מעקה למראה מודרני</span>
+            </span>
+            <span class="architectural-card-image"><img src="public/tech/railings-hero.png" alt="מעקות"></span>
+            <span class="architectural-card-arrow">←</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-tech-view" data-tech-view="furniture">
+        <div class="mobile-tech-detail">
+          <figure class="detail-hero" aria-label="מערכות ריהוט">
+            <img src="public/tech/interior-furniture-systems.png" alt="מערכות לריהוט">
+          </figure>
+          <div class="detail-copy">
+            <h2>מידות ומאפיינים של פרופילי אלומיניום לריהוט</h2>
+            <p>פרופילי אלומיניום לריהוט הם פתרון דקורטיבי ופונקציונלי המשמש לייצור רהיטים ואלמנטים מעוצבים מחומרים שונים כגון עץ, MDF, אלומיניום ופלסטיק.</p>
+            <p>פרופילי אלומיניום לריהוט נמצאים בשימוש רחב בתעשיית הריהוט והעיצוב המודרני.</p>
+            <p>חברת Alufar משתתפת בתערוכות מובילות בתחום האלומיניום בטורקיה וברחבי העולם.</p>
+            <p>קיימים סוגים רבים של פרופילי אלומיניום לריהוט, בהתאם לייעוד, לעיצוב ולאופן השימוש.</p>
+            <p>ניתן לחלק את פרופילי האלומיניום לפי סוג הגימור, כגון אלומיניום אנודייז ואלומיניום בגימורים שונים נוספים.</p>
+            <p>בנוסף, הפרופילים מסווגים לפי תחומי השימוש והתעשיות בהן הם מיושמים.</p>
+            <p>האלומיניום נחשב לחומר קל משקל אך חזק ועמיד, ולכן פרופילי אלומיניום הפכו לפתרון פופולרי ונפוץ בתחום הריהוט והעיצוב.</p>
+          </div>
+          <div class="detail-profile-panel">
+            <img src="public/tech/profiles/furniture-profile.jpg" alt="פרופילי ריהוט">
+          </div>
+          <a class="catalog-download" href="public/tech/catalogs/furniture.pdf" target="_blank" rel="noopener">
+            הורדת קטלוג PDF
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-tech-view" data-tech-view="industrial">
+        <div class="mobile-tech-detail">
+          <figure class="detail-hero" aria-label="פרופילים תעשייתיים">
+            <img src="public/tech/industrial-profiles.png" alt="פרופילים תעשייתיים">
+          </figure>
+          <div class="detail-copy">
+            <h2>פרופילים תעשייתיים</h2>
+            <p>פרופילי אלומיניום סטנדרטיים הם מהסוגים הנפוצים ביותר בשימוש בתעשייה.</p>
+            <p>הצורות המרכזיות של הפרופילים כוללות: פרופילים מרובעים, עגולים ופרופילים עגולים חלולים.</p>
+            <p>פרופילים אלו נמצאים בשימוש במגוון רחב של תחומים ותעשיות בהם נדרשים פתרונות אלומיניום פונקציונליים ועמידים.</p>
+          </div>
+          <div class="detail-profile-panel">
+            <img src="public/tech/profiles/industrial-profile.jpg" alt="פרופילים תעשייתיים">
+          </div>
+          <a class="catalog-download" href="public/tech/catalogs/industrial-profiles.pdf" target="_blank" rel="noopener">
+            הורדת קטלוג PDF
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const mobileTech = document.querySelector("[data-mobile-tech]");
+    const techBack = document.querySelector("[data-tech-back]");
+    const techCrumb = document.querySelector("[data-tech-crumb]");
+    const techTitle = document.querySelector("[data-tech-title]");
+    const techDescription = document.querySelector("[data-tech-description]");
+    const techViews = [...document.querySelectorAll("[data-tech-view]")];
+    const techHistory = ["main"];
+    const techStack = document.querySelector(".mobile-tech-stack");
+    const techDotsWrap = document.querySelector("[data-mobile-tech-dots]");
+    const techLabels = {
+      main: "Technical Library",
+      architectural: "מערכות אלומיניום",
+      furniture: "מערכות ריהוט",
+      industrial: "פרופילים תעשייתיים",
+    };
+    const techDescriptions = {
+      main: "שער מקצועי למערכות אלומיניום, תעשייתיות ומערכות פנים וריהוט, עם מפרטים, חתכים וקטלוגים טכניים.",
+      architectural: "שער מקצועי למערכות אלומיניום, עם מפרטים, חתכים וקטלוגים טכניים.",
+      furniture: "",
+      industrial: "",
+    };
+    function showTechView(viewName, push = true){
+      const nextView = techLabels[viewName] ? viewName : "main";
+      techViews.forEach((view)=>view.classList.toggle("is-active", view.dataset.techView === nextView));
+      document.body.classList.toggle("tech-view-architectural", nextView === "architectural");
+      if(push && techHistory[techHistory.length - 1] !== nextView) techHistory.push(nextView);
+      techCrumb.textContent = techLabels[nextView] || techLabels.main;
+      techTitle.textContent = nextView === "main" ? "מערכות וקטלוגים טכניים" : techLabels[nextView];
+      techDescription.textContent = techDescriptions[nextView] || techDescriptions.main;
+      techDescription.hidden = nextView === "furniture" || nextView === "industrial";
+      techBack.hidden = nextView === "main";
+      document.title = `ALUFAR ISRAEL | ${techLabels[nextView]}`;
+      if(location.hash.replace("#", "") !== nextView) history.replaceState(null, "", `#${nextView}`);
+      mobileTech.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    document.querySelectorAll("[data-tech-open]").forEach((button)=>{
+      button.addEventListener("click",()=>showTechView(button.dataset.techOpen));
+    });
+    techBack.addEventListener("click",()=>{
+      if(techHistory.length > 1) techHistory.pop();
+      showTechView(techHistory[techHistory.length - 1] || "main", false);
+    });
+    window.addEventListener("hashchange",()=>{
+      showTechView(location.hash.replace("#", "") || "main");
+    });
+    if(techStack && techDotsWrap){
+      const techCards = [...techStack.querySelectorAll(".mobile-tech-card")];
+      techDotsWrap.innerHTML = techCards.map((_, index)=>`<button class="mobile-tech-dot${index === 0 ? " is-active" : ""}" type="button" aria-label="כרטיס ${index + 1}"></button>`).join("");
+      const techDots = [...techDotsWrap.querySelectorAll(".mobile-tech-dot")];
+      function updateTechDots(){
+        const viewportCenter = techStack.scrollLeft + techStack.clientWidth / 2;
+        let activeIndex = 0;
+        let nearestDistance = Infinity;
+        techCards.forEach((card, index)=>{
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const distance = Math.abs(cardCenter - viewportCenter);
+          if(distance < nearestDistance){
+            nearestDistance = distance;
+            activeIndex = index;
+          }
+        });
+        techDots.forEach((dot, index)=>dot.classList.toggle("is-active", index === activeIndex));
+      }
+      techDots.forEach((dot, index)=>{
+        dot.addEventListener("click",()=>{
+          techCards[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+      });
+      updateTechDots();
+      techStack.addEventListener("scroll", updateTechDots, { passive: true });
+      window.addEventListener("resize", updateTechDots);
+    }
+    showTechView(location.hash.replace("#", "") || "main", false);
+  </script>
+</body>
+</html>

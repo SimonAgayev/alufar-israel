@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALUFAR | כל הפרויקטים</title>
+    <style>
+      :root {
+        --ink: #1F1F1F;
+        --muted: #5F5A52;
+        --gold: #B89B6A;
+        --warm: #F5F2EC;
+        --surface: #E7DED2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--warm);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(184,155,106,0.12), transparent 28%),
+          linear-gradient(180deg, #F8F5EF 0%, var(--warm) 42%, #EFE7DC 100%);
+        color: var(--ink);
+        font-family: Assistant, Heebo, "Segoe UI", Arial, sans-serif;
+      }
+
+      img {
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .site-header {
+        position: absolute;
+        inset: 0 0 auto 0;
+        z-index: 20;
+        height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(22px,4vw,72px) 0 clamp(18px,3vw,42px);
+        color: #F7F1E7;
+        background: linear-gradient(180deg, rgba(5,6,8,.36), rgba(5,6,8,0));
+        direction: ltr;
+      }
+
+      .brand {
+        direction: ltr;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: .36em;
+        white-space: nowrap;
+      }
+
+      .brand span {
+        font: inherit;
+      }
+
+      .brand span:first-child {
+        letter-spacing: .36em;
+        color: #F7F1E7;
+      }
+
+      .brand span:last-child {
+        letter-spacing: .16em;
+        color: var(--gold);
+      }
+
+      .desktop-nav {
+        position: absolute;
+        top: 72px;
+        right: clamp(22px,4vw,72px);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        min-width: 230px;
+        padding: 14px;
+        background: rgba(17,18,20,.86);
+        border: 1px solid rgba(184,155,106,.24);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(0,0,0,.28);
+        backdrop-filter: blur(18px);
+        direction: rtl;
+        font-size: 14px;
+        letter-spacing: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: 240ms ease;
+      }
+
+      .site-header.is-open .desktop-nav {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .desktop-nav a {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        color: rgba(247,241,231,.86);
+        padding: 13px 10px;
+        text-align: right;
+        transition: color 250ms ease;
+      }
+
+      .desktop-nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .desktop-nav a:hover {
+        color: #fff;
+        background: rgba(184,155,106,.12);
+      }
+
+      .hamburger {
+        display: block;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: transparent;
+        color: #F7F1E7;
+        position: relative;
+      }
+
+      .hamburger span {
+        position: absolute;
+        left: 7px;
+        right: 7px;
+        height: 1.5px;
+        background: currentColor;
+      }
+
+      .hamburger span:nth-child(1) { top: 10px; }
+      .hamburger span:nth-child(2) { top: 17px; }
+      .hamburger span:nth-child(3) { top: 24px; }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        padding: 0 0 112px;
+      }
+
+      .projects-content {
+        width: min(100%, 1320px);
+        margin: 0 auto;
+        padding: 0 42px;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: clamp(520px, 52vw, 720px);
+        padding: clamp(48px, 7vw, 92px) max(42px, calc((100vw - 1320px) / 2 + 42px));
+        margin-bottom: 44px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(248,245,239,0.86) 0%, rgba(248,245,239,0.58) 34%, rgba(248,245,239,0.04) 63%),
+          url("public/projects/projects-hero.png") center / cover no-repeat;
+        direction: ltr;
+      }
+
+      .hero > div,
+      .hero .intro {
+        direction: rtl;
+      }
+
+      .kicker {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.34em;
+        direction: ltr;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 400px;
+        font-size: clamp(46px, 5.8vw, 84px);
+        font-weight: 300;
+        line-height: 0.96;
+        text-align: right;
+      }
+
+      .intro {
+        max-width: 420px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.8;
+        text-align: right;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+        margin: 0 0 38px;
+      }
+
+      .filter {
+        border: 1px solid rgba(184,155,106,0.32);
+        border-radius: 999px;
+        padding: 11px 18px;
+        background: rgba(255,255,255,0.36);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+      }
+
+      .filter:hover,
+      .filter.is-active {
+        border-color: rgba(184,155,106,0.95);
+        background: var(--gold);
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 26px;
+        direction: ltr;
+      }
+
+      .card {
+        position: relative;
+        grid-column: span 6;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 30px;
+        background: #111;
+        box-shadow: 0 30px 80px rgba(31,31,31,0.14);
+        transition: transform 340ms ease, box-shadow 340ms ease, filter 340ms ease;
+      }
+
+      .card:nth-child(1),
+      .card:nth-child(5) {
+        grid-column: span 6;
+      }
+
+      .card:nth-child(2),
+      .card:nth-child(4) {
+        grid-column: span 6;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 42px 110px rgba(31,31,31,0.22);
+        filter: saturate(1.04) contrast(1.02);
+      }
+
+      .card img {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+        transform: scale(1.34);
+        transform-origin: right center;
+      }
+
+      .card img.image-shift-right {
+        object-position: right center;
+        transform: translateX(7%) scale(1.34);
+        transform-origin: right center;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(5,7,9,0.88) 0%, rgba(5,7,9,0.72) 22%, rgba(5,7,9,0.24) 42%, rgba(5,7,9,0.03) 66%),
+          linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.12));
+      }
+
+      .content {
+        position: absolute;
+        left: 28px;
+        bottom: 26px;
+        z-index: 3;
+        width: min(260px, 34%);
+        color: #fff;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .content .label {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .content .label::after {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 1px;
+        margin-top: 8px;
+        background: var(--gold);
+      }
+
+      .content h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(24px, 2.2vw, 34px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+
+      .location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 11px 0 0;
+        color: #D8B06E;
+        font-size: 13px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 18px;
+        min-width: 124px;
+        padding: 9px 15px;
+        border: 1px solid rgba(184,155,106,0.95);
+        color: #D8B06E;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+      }
+
+      .button:hover {
+        background: var(--gold);
+        color: #fff;
+        transform: translateX(2px);
+      }
+
+      .card.is-hidden {
+        display: none;
+      }
+
+      .project-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(14px, 2.2vw, 34px);
+        background: rgba(12,12,12,.76);
+        backdrop-filter: blur(22px);
+      }
+
+      .project-modal:target {
+        display: flex;
+      }
+
+      .project-modal-panel {
+        width: min(96vw, 1540px);
+        height: min(94svh, 960px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(390px, .62fr);
+        grid-template-rows: minmax(0, 1fr);
+        position: relative;
+        direction: ltr;
+        overflow: hidden;
+        border: 1px solid rgba(190,151,82,.22);
+        border-radius: 26px;
+        background: #0f0f0f;
+        color: var(--ink);
+        box-shadow: 0 34px 120px rgba(0,0,0,.34);
+        animation: projectModalIn .42s cubic-bezier(.19,1,.22,1) both;
+      }
+
+      @keyframes projectModalIn {
+        from { opacity: 0; transform: translateY(18px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .project-modal-panel img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+        background: #111;
+      }
+
+      .project-modal-gallery {
+        position: relative;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        gap: 0;
+        padding: 22px;
+        background: #0d0d0d;
+      }
+
+      .project-modal-gallery > img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+        border-radius: 18px;
+        filter: saturate(.86) contrast(1.02);
+        box-shadow: 0 24px 70px rgba(0,0,0,.22);
+      }
+
+      .project-tech-strip {
+        display: none;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        min-height: 86px;
+      }
+
+      .project-tech-strip img {
+        width: 100%;
+        height: 86px;
+        object-fit: cover;
+        border: 1px solid rgba(245,242,236,.1);
+        border-radius: 10px;
+        background: #161616;
+        filter: grayscale(1) saturate(.25) contrast(1.05);
+        opacity: .82;
+      }
+
+      .project-modal-nav {
+        position: absolute;
+        left: 42px;
+        right: 42px;
+        top: 50%;
+        z-index: 5;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .project-modal-nav button {
+        pointer-events: auto;
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(214,183,124,.34);
+        background: rgba(8,8,8,.28);
+        color: rgba(245,242,236,.82);
+        font-size: 22px;
+        line-height: 1;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 12px 28px rgba(0,0,0,.18);
+        backdrop-filter: blur(12px);
+        transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+      }
+
+      .project-modal-nav button:hover {
+        border-color: rgba(214,183,124,.72);
+        background: rgba(8,8,8,.46);
+        color: var(--gold);
+        transform: scale(1.04);
+      }
+
+      .project-modal-counter {
+        display: none;
+      }
+
+      .project-modal-dots {
+        position: absolute;
+        left: 50%;
+        bottom: 42px;
+        z-index: 4;
+        display: flex;
+        gap: 7px;
+        transform: translateX(-50%);
+        direction: ltr;
+      }
+
+      .project-modal-dot {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: 1px solid rgba(190,151,82,.36);
+        border-radius: 999px;
+        background: rgba(245,242,236,.34);
+        transition: .22s ease;
+      }
+
+      .project-modal-dot.is-active {
+        width: 24px;
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+
+      .project-modal-content {
+        padding: clamp(42px, 4.8vw, 74px) clamp(34px, 3.8vw, 62px);
+        text-align: right;
+        min-height: 0;
+        overflow: auto;
+        background: var(--warm);
+        direction: rtl;
+        scrollbar-width: none;
+      }
+
+      .project-modal-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .project-modal-kicker {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .34em;
+        text-transform: uppercase;
+        direction: ltr;
+      }
+
+      .project-modal-content h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(38px, 4vw, 64px);
+        line-height: .96;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .project-modal-content .location {
+        margin: 16px 0 0;
+        color: var(--gold);
+        font-size: 15px;
+      }
+
+      .project-modal-content > p {
+        margin: 0;
+        color: #403d38;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+
+      .project-modal-content > p:not(.project-modal-description) {
+        display: block;
+      }
+
+      .project-modal-divider {
+        display: block;
+        width: 100%;
+        height: 1px;
+        margin: 28px 0;
+        background: linear-gradient(90deg, transparent, rgba(31,31,31,.14), rgba(184,148,92,.38));
+      }
+
+      .project-modal-body {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 0;
+        align-items: start;
+        direction: rtl;
+      }
+
+      .project-modal-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .project-modal-fact {
+        position: relative;
+        min-height: 74px;
+        padding: 12px 14px;
+        border: 1px solid rgba(31,31,31,.1);
+        border-radius: 10px;
+        background: rgba(255,255,255,.2);
+      }
+
+      .project-modal-fact:last-child {
+        border-bottom: 1px solid rgba(31,31,31,.1);
+      }
+
+      .project-modal-fact:before {
+        content: "";
+        display: block;
+        width: 26px;
+        height: 26px;
+        margin-bottom: 8px;
+        background: center / contain no-repeat;
+        opacity: .9;
+      }
+
+      .project-modal-fact:nth-child(1):before {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23b8945c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='34' height='34' rx='3'/%3E%3Cpath d='M24 9v30M9 24h30M14 14l20 20M34 14 14 34' stroke-dasharray='6 5'/%3E%3Crect x='20' y='20' width='8' height='8' rx='2'/%3E%3C/svg%3E");
+      }
+
+      .project-modal-fact:nth-child(2):before {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23b8945c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='10' width='34' height='34' rx='5'/%3E%3Cpath d='M15 6v10M33 6v10M7 19h34'/%3E%3Crect x='14' y='25' width='5' height='5' rx='1'/%3E%3Crect x='22' y='25' width='5' height='5' rx='1'/%3E%3Crect x='30' y='25' width='5' height='5' rx='1'/%3E%3Crect x='14' y='33' width='5' height='5' rx='1'/%3E%3Crect x='22' y='33' width='5' height='5' rx='1'/%3E%3Crect x='30' y='33' width='5' height='5' rx='1'/%3E%3C/svg%3E");
+      }
+
+      .project-modal-fact span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .project-modal-fact strong {
+        display: block;
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 600;
+        direction: ltr;
+        text-align: right;
+      }
+
+      .project-modal-work {
+        display: block;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .project-modal-description {
+        margin: 0;
+        color: #403d38;
+        font-size: 17px;
+        line-height: 1.82;
+      }
+
+      .project-modal-work h3 {
+        font-size: 18px;
+        margin: 0 0 14px;
+        color: var(--ink);
+      }
+
+      .project-modal-work ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: #403d38;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .project-modal-work li {
+        position: relative;
+        padding-right: 18px;
+      }
+
+      .project-modal-work li:before {
+        content: "";
+        position: absolute;
+        top: .8em;
+        right: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--gold);
+      }
+
+      .project-modal-systems {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 1 / -1;
+        gap: 10px;
+        margin-top: -4px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(31,31,31,.1);
+      }
+
+      .project-modal-systems h3 {
+        flex: 0 0 100%;
+        margin: 0 0 4px;
+        color: var(--ink);
+        font-size: 18px;
+      }
+
+      .project-modal-system {
+        display: grid;
+        grid-template-rows: 74px auto;
+        place-items: center;
+        width: 92px;
+        min-height: 108px;
+        padding: 8px;
+        border: 1px solid rgba(31,31,31,.1);
+        background: #f8f5ef;
+        border-radius: 8px;
+      }
+
+      .project-modal-panel .project-modal-system img {
+        width: 72px;
+        height: 72px;
+        max-height: none;
+        object-fit: contain;
+        background: transparent;
+      }
+
+      .project-modal-system span {
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        direction: ltr;
+      }
+
+      .project-modal-close {
+        display: inline-flex;
+        margin-top: 0;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        z-index: 5;
+        background: rgba(10,10,10,.62);
+        border: 1px solid rgba(190,151,82,.34);
+        border-radius: 999px;
+        padding: 9px 16px;
+        backdrop-filter: blur(10px);
+      }
+
+      .project-modal-next {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        margin-top: 28px;
+        padding: 0 20px;
+        border: 1px solid rgba(190,151,82,.45);
+        border-radius: 999px;
+        background: rgba(255,255,255,.34);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+        transition: background .22s ease, border-color .22s ease, transform .22s ease;
+      }
+
+      .project-modal-next span {
+        color: var(--gold);
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .project-modal-next:hover {
+        background: rgba(255,255,255,.58);
+        border-color: rgba(190,151,82,.7);
+        transform: translateY(-1px);
+      }
+
+      .project-scope {
+        display: none;
+        margin-top: 24px;
+      }
+
+      .project-scope h3 {
+        margin: 0 0 16px;
+        color: var(--ink);
+        font-size: 18px;
+      }
+
+      .project-scope-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .project-scope-item {
+        display: grid;
+        place-items: center;
+        gap: 8px;
+        min-height: 78px;
+        border: 1px solid rgba(31,31,31,.1);
+        border-radius: 10px;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .project-scope-item svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--gold);
+        stroke-width: 1.35;
+        fill: none;
+      }
+
+      @media (max-width: 860px) {
+        .site-header {
+          padding: 0 22px;
+        }
+
+        .desktop-nav {
+          top: 54px;
+          right: 18px;
+          left: 18px;
+          min-width: 0;
+        }
+
+        .page {
+          padding: 0 0 82px;
+        }
+
+        .projects-content {
+          padding: 0 22px;
+        }
+
+        .hero {
+          min-height: 520px;
+          padding: 34px 22px;
+          background:
+            linear-gradient(90deg, rgba(248,245,239,0.88) 0%, rgba(248,245,239,0.58) 48%, rgba(248,245,239,0.04) 100%),
+            url("public/projects/projects-hero.png") center / cover no-repeat;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card,
+        .card:nth-child(1),
+        .card:nth-child(2),
+        .card:nth-child(4),
+        .card:nth-child(5) {
+          grid-column: auto;
+          aspect-ratio: 16 / 10;
+        }
+
+        .content {
+          left: 26px;
+          bottom: 30px;
+          width: min(430px, 76%);
+        }
+
+        .content h2 {
+          font-size: clamp(34px, 10vw, 54px);
+        }
+
+        .project-modal {
+          padding: 10px;
+        }
+
+        .project-modal-panel {
+          width: 100%;
+          height: 98svh;
+          grid-template-columns: minmax(0, 1.75fr) minmax(280px, .65fr);
+          grid-template-rows: minmax(0, 1fr);
+          border-radius: 18px;
+        }
+
+        .project-modal-content {
+          padding: 34px 26px;
+        }
+
+        .project-modal-nav {
+          display: none;
+        }
+
+        .project-modal-next {
+          display: none;
+        }
+
+        .project-modal-body {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .project-modal-systems {
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .project-modal-system {
+          grid-template-rows: 68px auto;
+          width: 84px;
+          min-height: 100px;
+        }
+
+        .project-modal-panel .project-modal-system img {
+          width: 66px;
+          height: 66px;
+        }
+
+        .project-tech-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .project-tech-strip img {
+          height: 68px;
+        }
+
+        .project-scope-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .project-modal-panel {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 65%) minmax(0, 35%);
+        }
+
+        .project-modal-gallery {
+          padding: 8px;
+        }
+
+        .project-modal-gallery > img {
+          border-radius: 14px;
+        }
+
+        .project-modal-body {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="preview.html#top" class="brand"><span>ALUFAR</span> <span>ISRAEL</span></a>
+      <nav class="desktop-nav" aria-label="ניווט ראשי">
+        <a href="preview.html#projects-israel">פרויקטים בישראל</a>
+        <a href="all-projects.html">פרויקטים בעולם</a>
+        <a href="preview.html#systems">מערכות וקטלוגים</a>
+        <a href="preview.html#about">המפעל שלנו</a>
+        <a href="preview.html#contact">צור קשר</a>
+      </nav>
+      <button class="hamburger" type="button" data-menu-toggle aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div>
+          <span class="kicker">ALUFAR PORTFOLIO</span>
+          <h1>פרויקטים ברחבי העולם</h1>
+        </div>
+        <p class="intro">
+          פרויקטים בינלאומיים המשלבים אדריכלות מודרנית, מערכות אלומיניום מתקדמות, תכנון מדויק וסטנדרט ביצוע גבוה בפרויקטים ברחבי העולם.
+        </p>
+      </section>
+
+      <div class="projects-content">
+        <nav class="filters" aria-label="Project filters">
+          <button class="filter is-active" type="button" data-filter="all">כל הפרויקטים</button>
+          <button class="filter" type="button" data-filter="commercial">מסחריים</button>
+          <button class="filter" type="button" data-filter="public">ציבוריים</button>
+          <button class="filter" type="button" data-filter="residential">בנייני מגורים</button>
+        </nav>
+
+        <section class="grid" aria-label="All projects">
+        <article class="card" data-category="public">
+          <img src="public/projects/project-dost-main-new.png" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Dost Center</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-dost">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-city-point-all-projects.png" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>City Point</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-city-point">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-asan-service-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>ASAN service</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-asan-service">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <img class="image-shift-right" src="public/projects/project-trylon-all-projects.jpg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Trylon Tower</h2>
+            <p class="location">● New York, USA</p>
+            <a class="button" href="#project-new-york">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-baku-customs-clean.png" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Baku Customs Office</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-customs">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <img src="public/projects/project-hilton-all-projects.png" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Hilton Hotel</h2>
+            <p class="location">● Istanbul, Turkey</p>
+            <a class="button" href="#project-hilton">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <img src="public/projects/project-time-tower-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Time Tower</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-time-tower">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-lachin-airport-all-projects.jpg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Lachin Airport</h2>
+            <p class="location">● Lachin, Azerbaijan</p>
+            <a class="button" href="#project-lachin-airport">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-gala-museum-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Gala Museum</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-gala-museum">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-zangilan-airport-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Zangilan Airport</h2>
+            <p class="location">● Zangilan, Azerbaijan</p>
+            <a class="button" href="#project-zangilan-airport">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <img src="public/projects/project-sky-residence-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Sky Residence</h2>
+            <p class="location">● Tashkent, Uzbekistan</p>
+            <a class="button" href="#project-sky-residence">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <img src="public/projects/project-venice-restaurant-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Venice Restoraunt</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-venice-restaurant">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-italian-university-all-projects.jpg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Italian University</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-italian-university">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commercial">
+          <img src="public/projects/project-shapir-center-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Shapir Center</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-shapir-center">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <img src="public/projects/project-univerium-residence-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Univerium Residence</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-univerium-residence">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="residential">
+          <img src="public/projects/project-belverde-residence-all-projects.jpeg" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Belverde Residence</h2>
+            <p class="location">● Baku, Azerbaijan</p>
+            <a class="button" href="#project-belverde-residence">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-category="public">
+          <img src="public/projects/project-fizuli-main-new.png" alt="" />
+          <div class="content">
+            <span class="label">Featured Project</span>
+            <h2>Fizuli Airport</h2>
+            <p class="location">● Fizuli, Azerbaijan</p>
+            <a class="button" href="#project-fizuli">לפרויקט <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        </section>
+      </div>
+    </main>
+
+    <section id="project-dost" class="project-modal" aria-label="Dost Center project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="dost">
+          <img src="public/projects/project-dost-main-new.png" alt="Dost Center" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Dost Center</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>3300 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2019-2020</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכות חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי בלוחות ACP</li>
+                <li>מערכת קיר מסך</li>
+                <li>קונסטרוקציות מנירוסטה</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/fw50-system-icon.png" alt="FW50"><span>FW50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt60-system-icon.png" alt="WT60"><span>WT60</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-city-point" class="project-modal" aria-label="City Point project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="cityPoint">
+          <img src="public/projects/project-city-point-all-projects.png" alt="City Point" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 04</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>City Point</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>20110 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2012-2013</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת קיר מסך</li>
+                <li>מערכות זיגוג ספיידר</li>
+                <li>עמודים דקורטיביים מנירוסטה</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-asan-service" class="project-modal" aria-label="ASAN service project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="asan">
+          <img src="public/projects/project-asan-service-all-projects.jpeg" alt="ASAN service" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 05</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>ASAN service</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>5650 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2013-2014</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי לוחות ACP</li>
+                <li>מערכת קיר מסך</li>
+                <li>קונסטרוקציות מנירוסטה</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/e50-system-icon.png" alt="E50"><span>E50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/rwt55-system-icon.png" alt="RWT-55"><span>RWT-55</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-new-york" class="project-modal" aria-label="Trylon Tower project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="newYork">
+          <img src="public/projects/project-trylon-all-projects.jpg" alt="Trylon Tower" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 04</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Trylon Tower</h2>
+          <p class="location">New York, USA</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>8419 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2023-2024</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>בפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>מערכות אלומיניום דקורטיביות לאלמנטים חלונאיים</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת קיר מסך של Alufar</li>
+                <li>מערכת חלונות של Reynaers</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/ft50-system-icon.png" alt="FT50"><span>FT50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt70-system-icon.png" alt="WT70"><span>WT70</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-customs" class="project-modal" aria-label="Baku Customs Office project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="customs">
+          <img src="public/projects/project-baku-customs-clean.png" alt="Baku Customs Office" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Baku Customs Office</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>25000 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2021-2025</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>התקנת חזית המבנה</li>
+                <li>התקנת מערכות חימום, קירור ואוורור</li>
+                <li>עבודות מיזוג אוויר</li>
+                <li>התקנת מערכות אספקת מים וביוב</li>
+                <li>התקנת מערכת כיבוי אש אוטומטית</li>
+                <li>התקנת חדר דוודים ותחנת משאבות</li>
+                <li>עבודות חשמל פנימיות וחיצוניות</li>
+                <li>עבודות עיצוב פנים</li>
+                <li>התקנת ריהוט</li>
+                <li>התקנת מערכות אודיו ווידאו</li>
+                <li>אינטגרציה של מערכות ניהול מבנה (BMS)</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-hilton" class="project-modal" aria-label="Hilton Hotel project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="hilton">
+          <img src="public/projects/project-hilton-all-projects.png" alt="Hilton Hotel" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 05</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Hilton Hotel</h2>
+          <p class="location">Istanbul, Turkey</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>22000 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2022-2024</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>מערכת חלונות מבודדת ALUFAR WT-75</li>
+                <li>מערכת הזזה HST-60</li>
+                <li>חיפוי מסוג Kerama Granit לפרויקט</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt75-system-icon.png" alt="WT75"><span>WT75</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/hst60-system-icon.png" alt="HST 60"><span>HST 60</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-time-tower" class="project-modal" aria-label="Time Tower project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery">
+          <img src="public/projects/project-time-tower-all-projects.jpeg" alt="Time Tower" />
+        </div>
+        <div class="project-modal-content">
+          <h2>Time Tower</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>13000 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2017-2018</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>מערכת קיר מסך</li>
+                <li>סככות זכוכית מנירוסטה</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-lachin-airport" class="project-modal" aria-label="Lachin Airport project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="lachin">
+          <img src="public/projects/project-lachin-airport-all-projects.jpg" alt="Lachin Airport" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 06</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Lachin Airport</h2>
+          <p class="location">Lachin, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>9100 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2023-2025</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>התקנת מערכת פאנלי GRC</li>
+                <li>התקנת חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי בלוחות ACP</li>
+                <li>מערכת קיר מסך של Alufar</li>
+                <li>קונסטרוקציית Skylight</li>
+                <li>דלתות הזזה אוטומטיות עם חיישנים</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/ft50-system-icon.png" alt="FT50"><span>FT50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt60-system-icon.png" alt="WT60"><span>WT60</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-gala-museum" class="project-modal" aria-label="Gala Museum project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="gala">
+          <img src="public/projects/project-gala-museum-all-projects.jpeg" alt="Gala Museum" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 03</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Gala Museum</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>1600 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2010-2011</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>קונסטרוקציות מנירוסטה</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת ספיידר ללא מסגרת לזיגוג רוטילי</li>
+                <li>מעקות זכוכית</li>
+                <li>קונסטרוקציית Skylight</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-zangilan-airport" class="project-modal" aria-label="Zangilan Airport project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="zangilan">
+          <img src="public/projects/project-zangilan-airport-all-projects.jpeg" alt="Zangilan Airport" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Zangilan Airport</h2>
+          <p class="location">Zangilan, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>5550 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2021-2022</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי בלוחות ACP</li>
+                <li>מערכת קיר מסך של Alufar</li>
+                <li>קונסטרוקציית Skylight</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt60-system-icon.png" alt="WT60"><span>WT60</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/fw50-system-icon.png" alt="FW50"><span>FW50</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-sky-residence" class="project-modal" aria-label="Sky Residence project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="sky">
+          <img src="public/projects/project-sky-residence-all-projects.jpeg" alt="Sky Residence" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 03</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Sky Residence</h2>
+          <p class="location">Tashkent, Uzbekistan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>18000 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2020-2021</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת תריסי אלומיניום דקורטיביים</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת חלונות וקיר מסך של Alufar</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-venice-restaurant" class="project-modal" aria-label="Venice Restoraunt project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="venice">
+          <img src="public/projects/project-venice-restaurant-all-projects.jpeg" alt="Venice Restoraunt" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 04</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Venice Restoraunt</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>1410 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2012-2013</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>קונסטרוקציות מנירוסטה</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת ספיידר ללא מסגרת לזיגוג רוטילי</li>
+                <li>מעקות זכוכית</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-italian-university" class="project-modal" aria-label="Italian University project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="italianUniversity">
+          <img src="public/projects/project-italian-university-all-projects.jpg" alt="Italian University" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 06</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Italian University</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>7445 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2024-2025</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון חזית המבנה</li>
+                <li>התקנת חזית המבנה על בסיס מערכות ALUFAR</li>
+                <li>מערכת ALUFAR FT 50</li>
+                <li>מערכת ALUFAR EDON FT 50</li>
+                <li>מערכת ALUFAR WT 75</li>
+                <li>מערכת קרמית מסוג Agraf של ALUFAR, כולל תת־קונסטרוקציה</li>
+                <li>מערכת ALUFAR LV FAR-50</li>
+                <li>מערכת ALUFAR FT 50 - 6V</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/ft50-system-icon.png" alt="FT50"><span>FT50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt75-system-icon.png" alt="WT75"><span>WT75</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-shapir-center" class="project-modal" aria-label="Shapir Center project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="shapir">
+          <img src="public/projects/project-shapir-center-all-projects.jpeg" alt="Shapir Center" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 03</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Shapir Center</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>10400 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2015-2016</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי אלמנטים בולטים בלוחות נחושת</li>
+                <li>מערכת קיר מסך</li>
+                <li>מעקות זכוכית</li>
+              </ul>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-univerium-residence" class="project-modal" aria-label="Univerium Residence project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="univerium">
+          <img src="public/projects/project-univerium-residence-all-projects.jpeg" alt="Univerium Residence" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 06</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Univerium Residence</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>21700 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2018-2019</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת חיפוי דקורטיבית</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי בלוחות ACP</li>
+                <li>מערכת קיר מסך</li>
+                <li>מערכת חלונות</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt60-system-icon.png" alt="WT60"><span>WT60</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/hst60-system-icon.png" alt="HST 60"><span>HST 60</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-belverde-residence" class="project-modal" aria-label="Belverde Residence project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="belverde">
+          <img src="public/projects/project-belverde-residence-all-projects.jpeg" alt="Belverde Residence" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 05</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Belverde Residence</h2>
+          <p class="location">Baku, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>21000 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2020-2022</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת תריסי אלומיניום דקורטיביים</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>מערכת חלונות וקיר מסך של Alufar</li>
+                <li>זיגוג ספיידר למעלית חיצונית</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/ft50-system-icon.png" alt="FT50"><span>FT50</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt70-system-icon.png" alt="WT70"><span>WT70</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project-fizuli" class="project-modal" aria-label="Fizuli Airport project">
+      <div class="project-modal-panel" dir="rtl">
+        <div class="project-modal-gallery" data-hash-gallery="fizuli">
+          <img src="public/projects/project-fizuli-main-new.png" alt="Fizuli Airport" data-gallery-image>
+          <div class="project-modal-nav">
+            <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+            <button type="button" data-gallery-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+        </div>
+        <div class="project-modal-content">
+          <h2>Fizuli Airport</h2>
+          <p class="location">Fizuli, Azerbaijan</p>
+          <div class="project-modal-body">
+            <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+              <div class="project-modal-fact">
+                <span>שטח בנוי</span>
+                <strong>5550 m²</strong>
+              </div>
+              <div class="project-modal-fact">
+                <span>שנות ביצוע</span>
+                <strong>2021-2022</strong>
+              </div>
+            </div>
+            <div class="project-modal-work">
+              <h3>במסגרת הפרויקט בוצעו:</h3>
+              <ul>
+                <li>תכנון זיגוג חזיתות</li>
+                <li>תכנון מערכת חזיתות אלומיניום דקורטיביות מאווררות</li>
+                <li>קונסטרוקציות פלדה</li>
+                <li>חיפוי בלוחות ACP</li>
+                <li>מערכת קיר מסך של Alufar</li>
+                <li>קונסטרוקציית Skylight</li>
+              </ul>
+            </div>
+            <div class="project-modal-systems" aria-label="מערכות בפרויקט">
+              <h3>מערכות בפרויקט</h3>
+              <div class="project-modal-system"><img src="public/tech/profiles/wt60-system-icon.png" alt="WT60"><span>WT60</span></div>
+              <div class="project-modal-system"><img src="public/tech/profiles/fw50-system-icon.png" alt="FW50"><span>FW50</span></div>
+            </div>
+          </div>
+          <a class="project-modal-close" href="#">סגור</a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const filters = Array.from(document.querySelectorAll("[data-filter]"));
+      const cards = Array.from(document.querySelectorAll("[data-category]"));
+
+      filters.forEach((filter) => {
+        filter.addEventListener("click", () => {
+          const category = filter.dataset.filter;
+
+          filters.forEach((item) => item.classList.toggle("is-active", item === filter));
+          cards.forEach((card) => {
+            card.classList.toggle("is-hidden", category !== "all" && card.dataset.category !== category);
+          });
+        });
+      });
+
+      const projectModals = Array.from(document.querySelectorAll(".project-modal"));
+
+      projectModals.forEach((modal, index) => {
+        const content = modal.querySelector(".project-modal-content");
+        const location = content?.querySelector(".location");
+        const nextModal = projectModals[(index + 1) % projectModals.length];
+
+        if (content && !content.querySelector(".project-modal-kicker")) {
+          content.insertAdjacentHTML("afterbegin", '<span class="project-modal-kicker">International Project</span>');
+        }
+
+        if (location && !content.querySelector(".project-modal-divider")) {
+          location.insertAdjacentHTML("afterend", '<span class="project-modal-divider" aria-hidden="true"></span>');
+        }
+
+        if (content && nextModal && !content.querySelector(".project-modal-next")) {
+          content.insertAdjacentHTML("beforeend", `<a class="project-modal-next" href="#${nextModal.id}"><span aria-hidden="true">→</span> לפרויקט הבא</a>`);
+        }
+      });
+
+      const hashGalleries = {
+        dost: [
+          "public/projects/project-dost-main-new.png",
+          "public/projects/dost-gallery/cover.jpeg",
+          "public/projects/dost-gallery/2.jpeg",
+          "public/projects/dost-gallery/3.jpeg",
+          "public/projects/dost-gallery/4.jpeg",
+          "public/projects/dost-gallery/8.jpeg",
+          "public/projects/dost-gallery/9.jpeg"
+        ],
+        customs: [
+          "public/projects/project-baku-customs-clean.png",
+          "public/projects/customs-gallery/project_14.jpg",
+          "public/projects/customs-gallery/project_15.jpg",
+          "public/projects/customs-gallery/project_22.jpg",
+          "public/projects/customs-gallery/project_40.jpg",
+          "public/projects/customs-gallery/project_49.jpg",
+          "public/projects/customs-gallery/project_55.jpg"
+        ],
+        hilton: [
+          "public/projects/project-hilton-all-projects.png",
+          "public/projects/hilton-gallery/hilton-01.jpg",
+          "public/projects/hilton-gallery/hilton-02.jpg",
+          "public/projects/hilton-gallery/hilton-03.jpg",
+          "public/projects/hilton-gallery/hilton-04.jpg",
+          "public/projects/hilton-gallery/hilton-05.jpg"
+        ],
+        gala: [
+          "public/projects/project-gala-museum-all-projects.jpeg",
+          "public/projects/gala-gallery/cover.jpeg",
+          "public/projects/gala-gallery/1.jpeg"
+        ],
+        asan: [
+          "public/projects/project-asan-service-all-projects.jpeg",
+          "public/projects/asan-gallery/cover.jpeg",
+          "public/projects/asan-gallery/2.jpeg",
+          "public/projects/asan-gallery/3.jpeg",
+          "public/projects/asan-gallery/5.jpeg"
+        ],
+        newYork: [
+          "public/projects/project-trylon-all-projects.jpg",
+          "public/projects/new-york-gallery/MwYZL2NhT97yPaMo2rXa.jpg",
+          "public/projects/new-york-gallery/project_19_JbyiAMLMTh.jpg",
+          "public/projects/new-york-gallery/project_10_s7sp6IVMC5.jpg"
+        ],
+        italianUniversity: [
+          "public/projects/project-italian-university-all-projects.jpg",
+          "public/projects/italian-university-gallery/project_01_6umZ6komyp.jpg",
+          "public/projects/italian-university-gallery/project_40_X5Nai7a5d2.jpg",
+          "public/projects/italian-university-gallery/project_47_JsX8kysbVF.jpg",
+          "public/projects/italian-university-gallery/project_52_5RtfjqqQvX.jpg",
+          "public/projects/italian-university-gallery/project_53_gGqXeyZgT9.jpg"
+        ],
+        lachin: [
+          "public/projects/project-lachin-airport-all-projects.jpg",
+          "public/projects/lachin-gallery/project_45_1ZUoAn0hcK.jpg",
+          "public/projects/lachin-gallery/project_59_73MrTMFHit.jpg",
+          "public/projects/lachin-gallery/project_32_WV9sgdmi0w.jpg",
+          "public/projects/lachin-gallery/project_14_hBPxXvizYb.jpg"
+        ],
+        sky: [
+          "public/projects/project-sky-residence-all-projects.jpeg",
+          "public/projects/sky-gallery/cover-1.jpeg",
+          "public/projects/sky-gallery/1.jpeg"
+        ],
+        shapir: [
+          "public/projects/project-shapir-center-all-projects.jpeg",
+          "public/projects/shapir-gallery/cover.jpeg",
+          "public/projects/shapir-gallery/2.jpeg"
+        ],
+        univerium: [
+          "public/projects/project-univerium-residence-all-projects.jpeg",
+          "public/projects/univerium-gallery/cover.jpeg",
+          "public/projects/univerium-gallery/2.jpeg",
+          "public/projects/univerium-gallery/4.jpeg",
+          "public/projects/univerium-gallery/5.jpeg",
+          "public/projects/univerium-gallery/7.jpeg"
+        ],
+        venice: [
+          "public/projects/project-venice-restaurant-all-projects.jpeg",
+          "public/projects/venice-gallery/cover.jpeg",
+          "public/projects/venice-gallery/1.jpeg",
+          "public/projects/venice-gallery/2.jpeg"
+        ],
+        zangilan: [
+          "public/projects/project-zangilan-airport-all-projects.jpeg",
+          "public/projects/zangilan-gallery/4.jpeg",
+          "public/projects/zangilan-gallery/8.jpeg",
+          "public/projects/zangilan-gallery/1.jpeg",
+          "public/projects/zangilan-gallery/2.jpeg",
+          "public/projects/zangilan-gallery/5.jpeg",
+          "public/projects/zangilan-gallery/13.jpeg"
+        ],
+        belverde: [
+          "public/projects/project-belverde-residence-all-projects.jpeg",
+          "public/projects/belverde-gallery/5.jpeg",
+          "public/projects/belverde-gallery/3.jpeg",
+          "public/projects/belverde-gallery/cover.jpeg",
+          "public/projects/belverde-gallery/4.jpeg"
+        ],
+        cityPoint: [
+          "public/projects/project-city-point-all-projects.png",
+          "public/projects/city-point-gallery/2.jpeg",
+          "public/projects/city-point-gallery/3.jpeg",
+          "public/projects/city-point-gallery/1.jpeg"
+        ],
+        fizuli: [
+          "public/projects/project-fizuli-main-new.png",
+          "public/projects/fizuli-gallery/1.jpeg",
+          "public/projects/fizuli-gallery/2.jpeg",
+          "public/projects/fizuli-gallery/4.jpeg",
+          "public/projects/fizuli-gallery/5.jpeg",
+          "public/projects/fizuli-gallery/16.jpeg",
+          "public/projects/fizuli-gallery/18.jpeg"
+        ]
+      };
+
+      document.querySelectorAll("[data-hash-gallery]").forEach((galleryEl) => {
+        const key = galleryEl.dataset.hashGallery;
+        const images = hashGalleries[key] || [];
+        const imageEl = galleryEl.querySelector("[data-gallery-image]");
+        const counterEl = galleryEl.querySelector("[data-gallery-counter]");
+        const dotsEl = document.createElement("div");
+        let index = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        dotsEl.className = "project-modal-dots";
+        dotsEl.setAttribute("aria-hidden", "true");
+        galleryEl.appendChild(dotsEl);
+        dotsEl.innerHTML = images.map((_, dotIndex) => `<button class="project-modal-dot${dotIndex === 0 ? " is-active" : ""}" type="button" aria-label="תמונה ${dotIndex + 1}"></button>`).join("");
+        const dots = Array.from(dotsEl.querySelectorAll(".project-modal-dot"));
+
+        function renderGallery() {
+          if (!images.length) return;
+          imageEl.src = images[index];
+          if (counterEl) counterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
+          dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === index));
+        }
+
+        function showNext() {
+          index = (index + 1) % images.length;
+          renderGallery();
+        }
+
+        function showPrev() {
+          index = (index - 1 + images.length) % images.length;
+          renderGallery();
+        }
+
+        galleryEl.querySelector("[data-gallery-next]")?.addEventListener("click", showNext);
+        galleryEl.querySelector("[data-gallery-prev]")?.addEventListener("click", showPrev);
+
+        dots.forEach((dot, dotIndex) => {
+          dot.addEventListener("click", () => {
+            index = dotIndex;
+            renderGallery();
+          });
+        });
+
+        galleryEl.addEventListener("touchstart", (event) => {
+          const touch = event.touches[0];
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+        }, { passive: true });
+
+        galleryEl.addEventListener("touchend", (event) => {
+          const touch = event.changedTouches[0];
+          const diffX = touch.clientX - touchStartX;
+          const diffY = touch.clientY - touchStartY;
+          if (Math.abs(diffX) < 42 || Math.abs(diffX) < Math.abs(diffY)) return;
+          if (diffX < 0) showNext();
+          else showPrev();
+        });
+
+        renderGallery();
+      });
+
+      const siteHeader = document.querySelector(".site-header");
+      const menuToggle = document.querySelector("[data-menu-toggle]");
+      if (siteHeader && menuToggle) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = siteHeader.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        siteHeader.querySelectorAll(".desktop-nav a").forEach((item) => {
+          item.addEventListener("click", () => {
+            siteHeader.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
