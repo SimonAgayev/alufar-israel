@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALUFAR ISRAEL | מערכות אלומיניום מתקדמות</title>
+  <meta name="description" content="ALUFAR Israel - פתרונות אלומיניום וחזיתות אדריכליות ברמת פרימיום." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#F5F2EC;
+      --sand:#ECE7DF;
+      --beige:#E7DED2;
+      --graphite:#1F1F1F;
+      --gold:#B89B6A;
+      --gold-soft:#D6B77C;
+      --charcoal:#111214;
+      --navy:#0A0F18;
+      --muted:#6E6961;
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Inter", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--ivory)}
+    body{margin:0;font-family:var(--sans);color:var(--graphite);background:var(--ivory);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    img,video{display:block;max-width:100%}
+    .page-band{width:100%;padding-inline:clamp(22px,4vw,72px)}
+    .section-inner{width:100%;max-width:none;margin:0 auto}
+    .eyebrow{font-family:var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}
+    .serif{font-family:var(--serif)}
+    .gold-line{display:block;width:56px;height:1px;background:var(--gold);margin-top:18px}
+
+    .site-header{position:absolute;inset:0 0 auto 0;z-index:20;height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,72px) 0 clamp(18px,3vw,42px);color:#F7F1E7;background:linear-gradient(180deg,rgba(5,6,8,.36),rgba(5,6,8,0));direction:ltr}
+    .brand{font:600 18px/1 var(--sans);letter-spacing:.34em;white-space:nowrap}
+    .brand span{font:inherit;letter-spacing:inherit}
+    .site-header .brand{direction:ltr;display:inline-flex;align-items:baseline;gap:9px;letter-spacing:.36em;font-size:14px;font-weight:700;color:#161616;white-space:nowrap}
+    .site-header .brand span{font:inherit}
+    .site-header .brand span:first-child{letter-spacing:.36em;color:#F7F1E7}
+    .site-header .brand span:last-child{letter-spacing:.16em;color:var(--gold)}
+    .desktop-nav{position:absolute;top:72px;right:clamp(22px,4vw,72px);display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:230px;padding:14px;background:rgba(17,18,20,.86);border:1px solid rgba(184,155,106,.24);border-radius:8px;box-shadow:0 22px 70px rgba(0,0,0,.28);backdrop-filter:blur(18px);direction:rtl;font-size:14px;letter-spacing:0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.24s ease}
+    .site-header.is-open .desktop-nav{opacity:1;visibility:visible;transform:translateY(0)}
+    .desktop-nav a,.desktop-nav button{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:transparent;color:rgba(247,241,231,.9);padding:13px 10px;text-align:right;transition:.25s ease}
+    .desktop-nav a:last-child,.desktop-nav button:last-child{border-bottom:0}
+    .desktop-nav a:hover,.desktop-nav button:hover{color:#fff;background:rgba(184,155,106,.12)}
+    .hamburger{display:block;width:36px;height:36px;border:0;background:transparent;color:#F7F1E7;position:relative}
+    .hamburger span{position:absolute;left:7px;right:7px;height:1.5px;background:currentColor}
+    .hamburger span:nth-child(1){top:10px}.hamburger span:nth-child(2){top:17px}.hamburger span:nth-child(3){top:24px}
+
+    .hero{position:relative;aspect-ratio:3070/2048;overflow:hidden;background:#0b0d10;color:#fff}
+    .hero-bg{position:absolute;inset:0;background-image:url("public/brand/desktop-facade-hero-final.png");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+    .hero-bg:after{content:"";position:absolute;inset:0;background:transparent}
+    .mobile-hero-video,.mobile-hero-logo{display:none}
+    .hero-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;padding:120px clamp(22px,4vw,72px) 110px;direction:ltr;text-align:left}
+    .hero-copy{width:min(520px,42vw)}
+    @media (min-width: 901px){
+      .hero-copy{margin-right:clamp(78px,8vw,150px)}
+    }
+    .hero-copy > *{opacity:0;transform:translateY(14px);animation:heroIn 1.15s cubic-bezier(.19,1,.22,1) forwards}
+    .hero-copy .eyebrow{animation-delay:.25s;color:#dcc89c}
+    .hero-title{animation-delay:.55s;font-family:var(--serif);font-size:clamp(56px,6vw,112px);line-height:.86;font-weight:500;letter-spacing:.01em;margin:22px 0 18px}
+    .hero-sub{animation-delay:.85s;font-size:15px;letter-spacing:.32em;color:rgba(245,239,229,.82);text-transform:uppercase;margin-bottom:26px}
+    .hero-he{animation-delay:1.1s;direction:rtl;text-align:right;font-size:clamp(17px,1.2vw,22px);line-height:1.85;color:rgba(245,239,229,.82);font-weight:300}
+    .hero-actions{animation-delay:1.35s;display:flex;gap:14px;margin-top:34px}
+    @keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(184,155,106,.78);color:var(--gold-soft);background:rgba(17,18,20,.1);min-height:48px;padding:0 28px;font-weight:700;letter-spacing:.02em;transition:.3s ease}
+    .btn:hover{background:rgba(184,155,106,.13);border-color:var(--gold-soft);transform:translateY(-2px)}
+    .btn-dark{background:#111;color:var(--gold-soft);border-color:#111}
+    .btn-dark:hover{background:#050505}
+
+    .metrics{position:relative;z-index:3;background:#2c2c2a;color:#F5F2EC;padding:clamp(11px,1.2vw,17px) clamp(20px,4vw,72px)}
+    .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto;text-align:center;direction:rtl}
+    .metric{padding:0 clamp(18px,4vw,54px);border-left:1px solid rgba(184,155,106,.16)}
+    .metric:last-child{border-left:0}
+    .metric svg{width:26px;height:26px;margin:0 auto 5px;color:var(--gold);stroke-width:1.35;opacity:.88}
+    .metric strong{display:block;font-family:var(--sans);font-size:clamp(29px,2.6vw,41px);font-weight:500;line-height:1;color:#fff;direction:ltr;unicode-bidi:isolate}
+    .metric span{display:block;margin-top:5px;font-size:clamp(14px,1vw,18px);color:rgba(245,242,236,.78)}
+    .metric:after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin:8px auto 0;opacity:.72}
+
+    .about{position:relative;background:radial-gradient(circle at 80% 10%,rgba(184,155,106,.12),transparent 32%),linear-gradient(180deg,#f8f4ed 0%,var(--ivory) 100%);padding:clamp(80px,8vw,132px) clamp(22px,4vw,72px);overflow:hidden}
+    .about:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.4),transparent 45%);pointer-events:none}
+    .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(360px,34vw) minmax(0,1fr);gap:clamp(54px,7vw,124px);align-items:center;direction:ltr}
+    .about-copy{direction:rtl;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:right;min-height:650px}
+    .about-copy h2,.israel h2,.intl h2,.systems h2{font-family:var(--serif);font-size:clamp(48px,5vw,86px);line-height:.96;font-weight:500;margin:28px 0 28px;color:var(--graphite)}
+    .about-copy h2{font-family:var(--sans);font-size:clamp(58px,5.8vw,104px);font-weight:800;line-height:.94;letter-spacing:0}
+    .about-copy p{font-size:clamp(17px,1.15vw,21px);line-height:1.85;color:#403d38;max-width:620px;margin:0}
+    .about-copy .btn{margin-top:34px;background:transparent;color:#1f1f1f;border-color:rgba(31,31,31,.3);min-width:220px}
+    .about-copy .btn:hover{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+    .process-icon{width:72px;height:64px;display:block;object-fit:contain;opacity:.84;transform:translateY(10px)}
+    .about-visuals{position:relative;min-height:680px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+    .about-visuals figure{margin:0;position:relative;overflow:hidden;border-radius:8px;background:#111;box-shadow:0 28px 82px rgba(31,31,31,.18);isolation:isolate;min-height:680px}
+    .about-visuals figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.58));z-index:1}
+    .about-visuals img{width:100%;height:100%;object-fit:cover;filter:saturate(.84) contrast(1.02)}
+    .about-mobile-image{display:none}
+
+    .israel{background:radial-gradient(circle at 50% 10%,rgba(255,255,255,.64),transparent 36%),linear-gradient(180deg,#f5efe4 0%,var(--sand) 100%);padding:clamp(54px,6vw,92px) clamp(22px,3vw,48px);text-align:center}
+    .israel h2{margin:16px auto 0;font-size:clamp(58px,6vw,108px);line-height:.92;font-weight:700;letter-spacing:0}
+    .israel h2:after{content:"";display:block;width:76px;height:1px;background:var(--gold);margin:24px auto 0}
+    .israel-text{width:min(1080px,100%);max-width:none;margin:22px auto 0;color:#403d38;font-size:clamp(18px,1.25vw,23px);line-height:1.72;text-align:center;white-space:normal;direction:rtl}
+    .israel-feature-row{width:100%;margin:44px auto 34px;display:grid;grid-template-columns:repeat(4,1fr);direction:rtl}
+    .israel-feature-row.bottom{margin:34px auto 0;padding:24px 22px;border:1px solid rgba(184,155,106,.22);border-radius:8px;background:rgba(255,255,255,.22)}
+    .israel-feature{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 24px;border-left:1px solid rgba(31,31,31,.1);text-align:right}
+    .israel-feature:last-child{border-left:0}
+    .israel-feature svg{width:42px;height:42px;color:var(--gold);stroke-width:1.25;flex:0 0 auto}
+    .israel-feature strong{display:block;color:#2b2925;font-size:18px;font-weight:800;line-height:1.2}
+    .israel-feature span{display:block;margin-top:4px;color:#625d55;font-size:14px;line-height:1.25}
+    .israel-cards{width:min(1760px,100%);margin:42px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;direction:ltr}
+    .israel-card{overflow:hidden;text-align:right;background:rgba(245,242,236,.82);border:1px solid rgba(31,31,31,.08);border-radius:8px;box-shadow:0 20px 54px rgba(31,31,31,.1);direction:rtl}
+    .israel-image{position:relative;overflow:hidden;background:linear-gradient(135deg,#e6ded2,#f4efe6);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+    .israel-image img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.19,1,.22,1)}
+    .israel-card:hover img{transform:scale(1.01)}
+    .image-tag{position:absolute;top:18px;right:18px;background:rgba(17,18,20,.86);backdrop-filter:blur(10px);color:var(--gold-soft);border:1px solid rgba(184,155,106,.25);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+    .israel-meta{padding:22px 26px 24px}
+    .israel-meta h3{font-family:var(--sans);font-size:clamp(28px,2.3vw,38px);font-weight:600;margin:0;color:#1f1f1f;direction:rtl;unicode-bidi:plaintext}
+    .israel-meta p{margin:8px 0 18px;color:var(--gold);font-size:17px}
+    .israel-card-bottom{display:grid;grid-template-columns:1fr 1fr auto;gap:18px;align-items:end;margin-top:22px;direction:rtl}
+    .israel-stat{border-left:1px solid rgba(31,31,31,.12);padding-left:18px;color:#25231f;font-size:14px;line-height:1.35}
+    .israel-stat:nth-child(2){border-left:0}
+    .israel-stat strong{display:block;margin-bottom:5px;font-weight:700}
+    .israel-stat span{display:block;color:#6a6258}
+    .israel-meta .btn{min-height:42px;padding:0 22px;background:transparent;color:#1f1f1f;border-color:rgba(184,155,106,.56);font-size:15px}
+    .israel-meta .btn:hover{background:#1f1f1f;color:#fff;border-color:#1f1f1f;transform:translateY(-1px)}
+
+    .intl{background:radial-gradient(circle at 78% 12%,rgba(184,155,106,.13),transparent 30%),linear-gradient(180deg,var(--ivory) 0%,#ece6dc 100%);color:#1f1f1f;padding:clamp(64px,7vw,112px) clamp(22px,4vw,72px);overflow:hidden}
+    .intl-grid{width:min(1760px,100%);margin:0 auto;display:grid;grid-template-columns:clamp(300px,24vw,410px) minmax(0,1fr);gap:clamp(44px,5vw,92px);align-items:center;direction:ltr}
+    .intl-copy{direction:rtl;text-align:right;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:clamp(520px,42vw,720px);margin:0}
+    .intl h2{color:var(--graphite);font-size:clamp(52px,4.7vw,86px);line-height:.95;margin:24px 0 24px;font-weight:700}
+    .intl h2:after{content:"";display:block;width:76px;height:1px;background:var(--gold);margin:28px 0 0 auto}
+    .intl-copy p{width:100%;font-size:clamp(17px,1.1vw,21px);line-height:1.82;color:#403d38;margin:0 0 34px;white-space:normal}
+    .intl-copy > .btn{min-height:40px;padding:0 18px;background:transparent;color:#1f1f1f;border-color:rgba(184,155,106,.46);font-size:14px;box-shadow:none}
+    .intl-copy > .btn:hover{background:#1f1f1f;border-color:#1f1f1f;color:#fff;transform:translateY(-1px)}
+    .progress-line{display:flex;gap:16px;align-items:center;margin-top:42px;color:#403d38;font-weight:700;letter-spacing:.14em;direction:ltr}
+    .progress-line span:nth-child(2){width:80px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(184,155,106,.18))}
+    .intl-carousel{direction:ltr;position:relative;width:100%;margin:0;overflow:visible}
+    .intl-window{position:relative;width:100%;height:clamp(500px,41vw,720px);overflow:hidden;padding:0;border-radius:12px;box-shadow:0 34px 92px rgba(24,24,24,.24)}
+    .intl-track{position:relative;height:100%}
+    .intl-card{position:absolute;inset:0;height:100%;overflow:hidden;border-radius:12px;background:#111;isolation:isolate;opacity:0;pointer-events:none;transform:scale(.985);transition:opacity .75s cubic-bezier(.19,1,.22,1),transform .75s cubic-bezier(.19,1,.22,1),filter .75s cubic-bezier(.19,1,.22,1)}
+    .intl-card.is-active{opacity:1;pointer-events:auto;transform:scale(1);z-index:4;filter:none}
+    .intl-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .intl-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.92),rgba(9,9,9,.66) 34%,rgba(9,9,9,.18) 68%,rgba(9,9,9,.05))}
+    .intl-card-content{position:absolute;z-index:2;left:clamp(28px,4vw,72px);top:clamp(28px,4vw,72px);bottom:clamp(28px,4vw,72px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;max-width:min(480px,42%);direction:ltr;text-align:left}
+    .featured{color:var(--gold-soft);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .featured:after{content:"";display:block;width:50px;height:1px;background:var(--gold);margin-top:12px}
+    .intl-card h3{font-family:var(--serif);font-size:clamp(46px,5vw,96px);line-height:.9;font-weight:500;color:#fff;margin:26px 0 12px}
+    .location{color:var(--gold-soft);font-size:clamp(16px,1.3vw,24px);margin:0 0 28px}
+    .slide-btn{position:relative;z-index:5;height:46px;padding:0 28px;border:1px solid var(--gold);color:var(--gold-soft);display:inline-flex;align-items:center;gap:12px;background:rgba(5,6,8,.22);font-weight:700;direction:rtl;transition:background 220ms ease,color 220ms ease,transform 220ms ease,border-color 220ms ease}
+    .slide-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateX(2px)}
+    .carousel-arrow{position:absolute;z-index:8;top:calc(clamp(500px,41vw,720px) - 76px);width:52px;height:52px;border-radius:999px;border:1px solid rgba(184,155,106,.5);background:rgba(245,242,236,.92);color:#161616;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px rgba(0,0,0,.18);transition:.25s ease}
+    .carousel-arrow:hover{background:#111;color:var(--gold-soft);border-color:#111}
+    .carousel-arrow.next{left:auto;right:24px}.carousel-arrow.prev{left:auto;right:86px}
+    .portfolio-thumbs{margin-top:24px;display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:16px;width:100%}
+    .portfolio-thumb{position:relative;height:132px;border:1px solid rgba(31,31,31,.1);border-radius:8px;overflow:hidden;background:#111;padding:0;cursor:pointer;text-align:left;color:#fff;box-shadow:0 16px 42px rgba(31,31,31,.12);transition:.35s ease}
+    .portfolio-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:.35s ease}
+    .portfolio-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}
+    .portfolio-thumb span{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+    .portfolio-thumb.is-active{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 22px 54px rgba(31,31,31,.18)}
+    .portfolio-thumb.is-active img{opacity:1;transform:scale(1.04)}
+    .portfolio-thumb.is-active:before{content:"";position:absolute;z-index:3;left:14px;right:14px;top:12px;height:2px;background:var(--gold)}
+    .portfolio-thumb.view-all{display:flex;align-items:flex-end;min-height:132px;padding:16px;background:linear-gradient(135deg,#181818,#2b261e);border-color:rgba(184,155,106,.38);color:#f5f0e8;box-shadow:0 18px 48px rgba(31,31,31,.16)}
+    .portfolio-thumb.view-all:after{content:"";position:absolute;inset:1px;border:1px solid rgba(214,183,124,.16);border-radius:7px;background:radial-gradient(circle at 85% 15%,rgba(214,183,124,.24),transparent 36%)}
+    .portfolio-thumb.view-all span{position:relative;left:auto;right:auto;bottom:auto;z-index:2;font-size:15px;line-height:1.25}
+    .portfolio-thumb.view-all small{display:block;margin-top:7px;color:var(--gold-soft);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+
+    .mobile-projects{display:none;background:var(--ivory);padding:72px 0 80px;text-align:center;overflow:hidden}
+    .mobile-projects .eyebrow{display:block;margin-bottom:12px}
+    .mobile-projects h2{font-family:var(--serif);font-size:46px;line-height:1;margin:0 auto 12px;color:#111;max-width:330px;text-wrap:balance}
+    .mobile-projects p{font-size:18px;color:#676057;margin:0 24px 24px}
+    .mobile-all-btn{margin:0 auto 30px;min-height:50px;min-width:220px;padding:0 32px;background:transparent;color:#1f1f1f;border-color:rgba(31,31,31,.3);font-size:15px}
+    .mobile-all-btn:hover{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+    .mobile-scroller{direction:ltr;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14vw 16px;scrollbar-width:none}
+    .mobile-scroller::-webkit-scrollbar{display:none}
+    .mobile-card{position:relative;flex:0 0 76vw;aspect-ratio:2/3;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 20px 52px rgba(31,31,31,.14);background:#111;color:#fff}
+    .mobile-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .mobile-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,0) 38%,rgba(5,8,12,.54) 62%,rgba(5,8,12,.96) 100%)}
+    .mobile-card-content{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;text-align:left;direction:ltr}
+    .mobile-card-kicker{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .mobile-card-kicker:after{content:"";display:block;width:38px;height:2px;margin:9px 0 12px;background:var(--gold)}
+    .mobile-card-title{display:block;font-family:var(--serif);font-size:clamp(30px,9vw,48px);line-height:.96;font-weight:500;color:#fff}
+    .mobile-card-location{display:flex;align-items:center;gap:8px;margin:13px 0 18px;color:#d69a49;font-size:16px;line-height:1.2}
+    .mobile-card-location:before{content:"•";color:var(--gold-soft);font-size:18px;line-height:1}
+    .mobile-card-cta{height:44px;display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid #d08b35;border-radius:6px;color:#d69a49;font-size:20px;font-weight:800;direction:rtl}
+    .mobile-dots{display:flex;justify-content:center;gap:16px;margin-top:18px;direction:ltr}
+    .mobile-dots span{width:56px;height:4px;border-radius:999px;background:#E5DED3;transition:.25s ease}
+    .mobile-dots span.active{background:var(--gold)}
+
+    .systems{background:linear-gradient(rgba(8,10,11,.18),rgba(8,10,11,.18)),url("public/tech/block-background.png") center/cover no-repeat;color:#F5F2EC;padding:clamp(72px,7vw,118px) clamp(22px,4vw,72px)}
+    .systems-head{max-width:980px;margin:0 auto 48px;text-align:center}
+    .systems h2{color:#fff;margin:20px 0 18px}
+    .systems p{color:rgba(245,242,236,.72);font-size:20px;line-height:1.8;margin:0}
+    .system-cards{display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:22px}
+    .system-card{position:relative;min-height:360px;border-radius:22px;overflow:hidden;border:1px solid rgba(214,183,124,.18);background:#111;transition:.45s ease}
+    .system-card:first-child{min-height:440px}
+    .system-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .system-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,20,0) 28%,rgba(8,13,20,.28) 55%,rgba(8,13,20,.82) 100%)}
+    .system-card:hover{transform:translateY(-5px);box-shadow:0 20px 70px rgba(57,86,122,.24)}
+    .system-content{position:absolute;z-index:2;right:26px;left:26px;bottom:24px;text-align:right}
+    .system-content h3{font-family:var(--serif);font-size:38px;margin:0 0 10px;color:#fff;font-weight:500}
+    .system-content p{font-size:15px;line-height:1.7;color:rgba(245,242,236,.78)}
+    .system-card.furniture-card{direction:ltr;display:grid;grid-template-columns:minmax(210px,38%) 1fr;min-height:360px;border-radius:8px;background:#111}
+    .system-card.furniture-card img{position:absolute;inset:0;width:100%;height:100%;min-height:360px;object-position:center}
+    .system-card.furniture-card:after{display:none}
+    .system-card.furniture-card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,11,11,.98) 0%,rgba(12,13,13,.92) 30%,rgba(14,16,16,.64) 45%,rgba(14,16,16,.22) 58%,rgba(14,16,16,0) 72%);pointer-events:none}
+    .system-card.furniture-card .system-content{position:relative;grid-column:1;grid-row:1;right:auto;left:auto;bottom:auto;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:right;padding:28px 26px;background:transparent;direction:rtl}
+    .system-card.furniture-card .system-icon{display:none}
+    .system-card.furniture-card h3{font-family:var(--sans);font-size:clamp(28px,2.1vw,36px);line-height:1.05;margin:0;color:#f7f4ed;font-weight:500;letter-spacing:0}
+    .system-card.furniture-card .system-label{display:none}
+    .system-card.furniture-card ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:13px;color:rgba(245,242,236,.88);font-size:clamp(17px,1.15vw,20px);font-weight:500;line-height:1.35}
+    .system-card.furniture-card li{display:flex;align-items:center;gap:9px}
+    .system-card.furniture-card li:before{content:"";width:12px;height:1px;background:var(--gold);opacity:.9}
+    .system-card.text-panel-card:after{display:none}
+    .system-card.text-panel-card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,11,11,.98) 0%,rgba(12,13,13,.9) 34%,rgba(14,16,16,.58) 52%,rgba(14,16,16,.16) 70%,rgba(14,16,16,0) 100%);pointer-events:none}
+    .system-card.text-panel-card .system-content{position:absolute;z-index:2;top:0;bottom:0;right:auto;left:0;width:min(310px,52%);display:flex;flex-direction:column;justify-content:center;text-align:right;padding:28px 26px;direction:rtl}
+    .system-cards .system-card.text-panel-card:first-child .system-content{width:min(250px,44%)}
+    .system-card.text-panel-card h3{font-family:var(--sans);font-size:clamp(28px,2.1vw,36px);line-height:1.05;margin:0;color:#f7f4ed;font-weight:500;letter-spacing:0}
+    .system-card.text-panel-card ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:13px;color:rgba(245,242,236,.88);font-size:clamp(17px,1.15vw,20px);font-weight:500;line-height:1.35}
+    .system-card.text-panel-card li{display:flex;align-items:center;gap:9px}
+    .system-card.text-panel-card li:before{content:"";width:12px;height:1px;background:var(--gold);opacity:.9;flex:0 0 auto}
+    .tech-strip{margin:34px auto 0;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;border-top:1px solid rgba(214,183,124,.18);border-bottom:1px solid rgba(214,183,124,.18)}
+    .tech-strip span{padding:18px 14px;text-align:center;color:rgba(245,242,236,.8);border-left:1px solid rgba(214,183,124,.14)}
+    .tech-strip span:last-child{border-left:0}
+    .systems-cta{text-align:center;margin-top:38px}
+    .systems-dots{display:none}
+    .mobile-tech-catalog{display:none}
+
+    footer{background:var(--ivory);padding:48px clamp(22px,4vw,72px);display:flex;justify-content:space-between;gap:24px;direction:ltr;color:#1f1f1f;border-top:1px solid rgba(31,31,31,.08)}
+
+    .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.6);backdrop-filter:blur(7px);opacity:0;transition:opacity .3s ease;overscroll-behavior:contain}
+    .modal.open{display:flex;opacity:1}
+    .modal-panel{position:relative;width:min(1100px,94vw);max-height:92svh;overflow:auto;background:#F3F0EA;border-radius:22px;box-shadow:0 30px 120px rgba(0,0,0,.35);transform:translateY(18px);transition:.35s cubic-bezier(.19,1,.22,1)}
+    .modal.open .modal-panel{transform:translateY(0)}
+    .close{position:absolute;top:18px;right:18px;z-index:5;width:38px;height:38px;border-radius:999px;border:1px solid rgba(31,31,31,.14);background:rgba(245,242,236,.78);font-size:22px;color:#111}
+    .factory-modal{z-index:75;background:rgba(8,8,8,.78);backdrop-filter:blur(16px)}
+    .factory-panel{width:min(1180px,94vw);overflow:hidden;background:#090909;border:1px solid rgba(214,183,124,.2);border-radius:18px;box-shadow:0 34px 120px rgba(0,0,0,.48)}
+    .factory-video{width:100%;max-height:82svh;background:#000;object-fit:contain}
+    .contact-grid{display:grid;grid-template-columns:1fr .88fr;direction:ltr;min-height:660px}
+    .contact-form{direction:rtl;padding:58px;text-align:right}
+    .contact-form h2{font-family:var(--serif);font-size:70px;font-weight:500;line-height:.95;margin:18px 0 10px}
+    .contact-form p{font-size:20px;color:#5e5850;margin:0 0 28px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-grid .wide{grid-column:1/-1}
+    .contact-form input,.contact-form textarea,.contact-form select{width:100%;border:0;border-bottom:1px solid rgba(31,31,31,.22);background:rgba(255,255,255,.36);min-height:54px;padding:0 14px;color:#1f1f1f;outline:none}
+    .contact-form textarea{padding-top:16px;min-height:118px;resize:vertical}
+    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--gold);background:rgba(255,255,255,.54)}
+    .contact-form .btn-dark{width:100%;margin-top:22px;min-height:58px}
+    .contact-form .btn-dark[disabled]{cursor:wait;opacity:.72;transform:none}
+    .contact-status{min-height:22px;margin-top:14px;color:#5e5850;font-size:14px;line-height:1.45;text-align:center}
+    .contact-status.is-success{color:#287347}
+    .contact-status.is-error{color:#9d3328}
+    .contact-image{position:relative;overflow:hidden;border-radius:0 22px 22px 0}
+    .contact-image img{width:100%;height:100%;object-fit:cover}
+    .contact-info{position:absolute;left:28px;bottom:28px;color:#F5F2EC;text-align:left;font-size:14px;line-height:1.75;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+    .contact-info strong{color:var(--gold-soft);font-weight:600}
+    .contact-info-mobile{display:none}
+    .mobile-modal-head{display:none}
+
+    .project-panel{width:min(1320px,96vw);background:#111214;color:#F5F2EC;border-radius:24px;overflow:hidden}
+    .project-layout{display:grid;grid-template-columns:1.35fr .65fr;direction:ltr}
+    .project-gallery{position:relative;display:flex;align-items:center;justify-content:center;background:#050607;min-height:min(78svh,760px)}
+    .project-gallery img{width:100%;height:100%;object-fit:contain}
+    .gallery-nav{position:absolute;bottom:20px;left:20px;display:flex;gap:10px}
+    .gallery-nav button{width:38px;height:38px;border-radius:999px;border:1px solid rgba(214,183,124,.4);background:rgba(0,0,0,.45);color:#fff}
+    .gallery-dots{position:absolute;left:50%;bottom:18px;z-index:4;display:flex;gap:8px;transform:translateX(-50%);direction:ltr}
+    .gallery-dots span{width:8px;height:8px;border-radius:999px;background:rgba(245,242,236,.42);border:1px solid rgba(214,183,124,.28);transition:.22s ease}
+    .gallery-dots span.is-active{width:22px;background:var(--gold);border-color:var(--gold)}
+    .project-details{direction:rtl;text-align:right;padding:50px}
+    .project-details h3{font-family:var(--serif);font-size:58px;line-height:.96;margin:16px 0;color:#fff;font-weight:500}
+    .project-details .location{font-size:20px}
+    .project-details p{white-space:pre-line;line-height:1.8;color:rgba(245,242,236,.78)}
+    .project-modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:10px;background:rgba(31,31,31,.72);backdrop-filter:blur(18px)}
+    .project-modal:target{display:flex}
+    .project-modal-panel{width:min(98vw,1480px);height:min(98svh,1080px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr);grid-template-rows:minmax(0,1fr);position:relative;overflow:hidden;border-radius:22px;background:var(--ivory);color:#1f1f1f}
+    .project-modal-panel img{width:100%;height:100%;max-height:none;object-fit:contain;background:#111}
+    .project-modal-gallery{position:relative;min-height:0;background:#111}
+    .project-modal-gallery img{width:100%;height:100%;max-height:none;object-fit:contain}
+    .project-modal-nav{display:none}
+    .project-modal-nav button{pointer-events:auto;width:44px;height:44px;border-radius:999px;border:1px solid rgba(214,183,124,.42);background:rgba(10,10,10,.58);color:#fff;font-size:25px;line-height:1;backdrop-filter:blur(10px)}
+    .project-modal-counter{display:none}
+    .project-modal-dots{position:absolute;left:50%;bottom:18px;z-index:4;display:flex;gap:7px;transform:translateX(-50%);direction:ltr}
+    .project-modal-dot{width:7px;height:7px;border:1px solid rgba(214,183,124,.36);border-radius:999px;background:rgba(245,242,236,.32);padding:0;transition:.22s ease}
+    .project-modal-dot.is-active{width:24px;background:var(--gold);border-color:var(--gold)}
+    .project-modal-content{padding:28px 42px 58px;text-align:right;min-height:0;overflow:auto}
+    .project-modal-content h2{font-family:var(--sans);font-size:clamp(34px,4vw,58px);line-height:1;margin:0 0 8px;color:#1f1f1f;font-weight:700}
+    .project-modal-content .location{font-size:20px;color:var(--gold);margin:0 0 16px}
+    .project-modal-content p{color:#403d38;font-size:18px;line-height:1.8;margin:0}
+    .project-modal-body{display:grid;grid-template-columns:1fr;gap:18px;margin-top:24px;align-items:start;direction:rtl}
+    .project-modal-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .project-modal-fact{padding:12px 0;border-top:1px solid rgba(31,31,31,.12)}
+    .project-modal-fact:last-child{border-bottom:1px solid rgba(31,31,31,.12)}
+    .project-modal-fact span{display:block;color:#6e6961;font-size:14px;margin-bottom:6px}
+    .project-modal-fact strong{display:block;color:#1f1f1f;font-size:22px;font-weight:600;direction:ltr;text-align:right}
+    .project-modal-work{direction:rtl;text-align:right}
+    .project-modal-work h3{font-size:18px;margin:0 0 12px;color:#1f1f1f}
+    .project-modal-work ul{display:grid;gap:5px;margin:0;padding:0;list-style:none;color:#403d38;font-size:16px;line-height:1.48}
+    .project-modal-work li{position:relative;padding-right:18px}
+    .project-modal-work li:before{content:"";position:absolute;top:.8em;right:0;width:6px;height:6px;border-radius:999px;background:var(--gold)}
+    .project-modal-systems{grid-column:1/-1;display:flex;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(31,31,31,.12)}
+    .project-modal-system{display:grid;grid-template-rows:90px auto;place-items:center;width:108px;min-height:128px;padding:10px;border:1px solid rgba(31,31,31,.1);background:#f8f5ef;border-radius:8px}
+    .project-modal-panel .project-modal-system img{width:88px;height:88px;max-height:none;object-fit:contain;background:transparent}
+    .project-modal-system span{color:#1f1f1f;font-size:14px;font-weight:700;line-height:1.25;text-align:center;direction:ltr}
+    .project-modal-close{display:inline-flex;margin-top:0;color:#fff;font-weight:700;text-decoration:none;position:absolute;right:18px;top:18px;z-index:5;background:rgba(10,10,10,.62);border:1px solid rgba(214,183,124,.34);border-radius:999px;padding:9px 16px;backdrop-filter:blur(10px)}
+    #projectModal.all-projects-style{background:rgba(31,31,31,.72);backdrop-filter:blur(18px)}
+    #projectModal.all-projects-style .project-panel{width:min(100%,980px);background:var(--ivory);color:#1f1f1f;border-radius:22px;overflow:hidden}
+    #projectModal.all-projects-style .project-layout{display:block;direction:rtl}
+    #projectModal.all-projects-style .project-gallery{display:block;min-height:0;background:#111}
+    #projectModal.all-projects-style .project-gallery img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#111}
+    #projectModal.all-projects-style .gallery-nav{display:none}
+    #projectModal.all-projects-style .project-details{padding:28px;text-align:right;color:#1f1f1f}
+    #projectModal.all-projects-style .project-details h3{font-family:var(--sans);font-size:clamp(34px,4vw,58px);line-height:1;margin:0 0 8px;color:#1f1f1f;font-weight:700}
+    #projectModal.all-projects-style .project-details .eyebrow{display:none}
+    #projectModal.all-projects-style .project-details .location{font-size:20px;color:var(--gold);margin:0 0 16px}
+    #projectModal.all-projects-style .project-details p{white-space:normal;color:#403d38;font-size:18px;line-height:1.8;margin:0}
+
+    @media (max-width: 900px){
+      .site-header{height:58px;padding-inline:18px;background:linear-gradient(180deg,rgba(5,6,8,.36),rgba(5,6,8,0))}
+      .site-header .brand{display:none}
+      .desktop-nav{top:54px;right:18px;left:18px;min-width:0}
+      .hero{aspect-ratio:16/9;height:auto;min-height:0;background:#0b0d10}
+      .hero-bg{display:none}
+      .hero-bg:after{background:transparent}
+      .mobile-hero-video,.mobile-hero-logo{display:block;position:absolute;inset:0;width:100%;height:100%}
+      .mobile-hero-video{object-fit:contain}
+      .mobile-hero-logo{object-fit:cover}
+      .mobile-hero-video{z-index:1;opacity:1;transition:opacity 1.1s ease}
+      .mobile-hero-logo{z-index:2;opacity:0;transition:opacity 1.1s ease}
+      .hero.mobile-video-ended .mobile-hero-video{opacity:0}
+      .hero.mobile-video-ended .mobile-hero-logo{opacity:1}
+      .hero-content{display:none}
+      .metrics{padding:10px}
+      .metrics-row{grid-template-columns:repeat(3,1fr)}
+      .metric{padding:0 10px}
+      .metric svg{width:22px;height:22px}
+      .metric strong{font-size:29px}
+      .metric span{font-size:14px}
+      .about{padding:64px 22px;background:radial-gradient(circle at 80% 10%,rgba(184,155,106,.12),transparent 32%),linear-gradient(180deg,#f8f4ed 0%,var(--ivory) 100%);color:var(--graphite)}
+      .about-grid{display:flex;flex-direction:column;gap:32px}
+      .about-copy{min-height:auto}
+      .about-copy h2,.israel h2,.systems h2{font-size:46px}
+      .about-copy p{font-size:18px;line-height:1.9}
+      .about-mobile-image{display:block;width:100%;height:auto}
+      .about-visuals{display:none}
+      .israel{padding:68px 20px;background:radial-gradient(circle at 50% 10%,rgba(255,255,255,.64),transparent 36%),linear-gradient(180deg,#f5efe4 0%,var(--sand) 100%);color:var(--graphite)}
+      .israel h2{font-size:46px}
+      .israel-text{text-align:right;font-size:17px;line-height:1.75}
+      .israel-feature-row,.israel-feature-row.bottom{grid-template-columns:1fr;gap:18px;margin:34px auto;padding:0;border:0;background:transparent}
+      .israel-feature{justify-content:flex-start;border-left:0;border-bottom:1px solid rgba(31,31,31,.1);padding:0 0 16px}
+      .israel-cards{grid-template-columns:1fr;gap:30px;margin-top:42px}
+      .israel-image{aspect-ratio:16/10}
+      .israel-card-bottom{grid-template-columns:1fr;gap:12px}
+      .israel-stat{border-left:0;padding-left:0}
+      .israel-card-bottom .btn{width:100%}
+      .intl{display:none}
+      .mobile-projects{display:block;background:radial-gradient(circle at 78% 12%,rgba(184,155,106,.13),transparent 30%),linear-gradient(180deg,var(--ivory) 0%,#ece6dc 100%);color:#1f1f1f}
+      .systems{padding-inline:0;overflow:hidden;background:linear-gradient(rgba(8,10,11,.18),rgba(8,10,11,.18)),url("public/tech/block-background.png") center/cover no-repeat;color:#F5F2EC}
+      .systems-head{padding:0 22px;margin-bottom:34px}
+      .system-cards,.systems-dots,.tech-strip,.systems-cta{display:none}
+      .mobile-tech-catalog{display:block;padding:0 0 6px;direction:rtl}
+      .mobile-tech-top{display:none}
+      .mobile-tech-back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(214,183,124,.26);border-radius:999px;padding:9px 13px;background:rgba(10,10,10,.34);color:var(--gold);font-size:13px;font-weight:800}
+      .mobile-tech-back[hidden]{visibility:hidden}
+      .mobile-tech-crumb{color:rgba(245,242,236,.72);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;direction:ltr}
+      .mobile-tech-view{display:none;animation:mobileTechIn .28s ease both}
+      .mobile-tech-view.is-active{display:block}
+      @keyframes mobileTechIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+      .mobile-tech-stack{direction:ltr;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:0 18px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .mobile-tech-stack::-webkit-scrollbar{display:none}
+      .mobile-tech-card{position:relative;flex:0 0 calc(100vw - 56px);min-height:370px;display:block;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(214,183,124,.2);border-radius:20px;background:#101111;color:#f7f4ed;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:0;text-align:inherit;appearance:none;direction:rtl}
+      .mobile-tech-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84}
+      .mobile-tech-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,12,.08) 0%,rgba(7,10,12,.24) 42%,rgba(7,10,12,.94) 100%)}
+      .mobile-tech-card-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:24px;text-align:right}
+      .mobile-tech-card h3{margin:0;color:#fff;font-family:var(--sans);font-size:32px;line-height:1.05;font-weight:600}
+      .mobile-tech-card ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;color:rgba(245,242,236,.88);font-size:17px;font-weight:500;line-height:1.32}
+      .mobile-tech-card li{display:flex;align-items:center;justify-content:flex-start;gap:9px}
+      .mobile-tech-card li:before{content:"";width:12px;height:1px;background:var(--gold);opacity:.9;flex:0 0 auto}
+      .mobile-tech-arrow{display:none}
+      .mobile-tech-dots{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 4px;direction:ltr}
+      .mobile-tech-dot{width:38px;height:4px;border:0;border-radius:999px;background:rgba(245,242,236,.28);padding:0;transition:.25s ease}
+      .mobile-tech-dot.is-active{background:var(--gold);width:58px}
+      .mobile-tech-list{display:grid;gap:12px;padding:0 18px}
+      .mobile-tech-list-card{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;width:100%;min-height:98px;padding:10px;border:1px solid rgba(214,183,124,.18);border-radius:14px;background:rgba(12,13,14,.92);color:#f7f4ed;box-shadow:0 14px 42px rgba(0,0,0,.18);text-align:inherit;appearance:none}
+      .mobile-tech-list-card img{width:96px;height:78px;border-radius:10px;object-fit:cover}
+      .mobile-tech-list-card strong{display:block;color:#fff;font-size:19px;line-height:1.2;font-weight:700}
+      .mobile-tech-list-card span{color:var(--gold);font-size:22px;direction:ltr}
+      .mobile-tech-systems{display:grid;gap:12px;padding:0 18px}
+      .mobile-system-card{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:center;min-height:112px;padding:12px;border:1px solid rgba(214,183,124,.18);border-radius:14px;background:rgba(12,13,14,.94);color:#f7f4ed}
+      .mobile-system-card img{width:104px;height:86px;object-fit:contain;border-radius:10px;background:#eef1f3}
+      .mobile-system-card strong{font-size:20px;line-height:1.2;color:#fff;direction:ltr;text-align:right}
+      .mobile-system-card span{color:var(--gold);font-size:22px;direction:ltr}
+      .mobile-tech-detail{padding:0 18px}
+      .mobile-tech-detail-card{overflow:hidden;border:1px solid rgba(214,183,124,.2);border-radius:18px;background:#101111;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+      .mobile-tech-detail-card > img{width:100%;height:250px;object-fit:cover}
+      .mobile-tech-detail-body{padding:24px;text-align:right}
+      .mobile-tech-detail-body h3{margin:0 0 16px;color:#fff;font-size:30px;line-height:1.05;font-weight:600}
+      .mobile-tech-detail-body p{margin:0;color:rgba(245,242,236,.76);font-size:16px;line-height:1.75}
+      .mobile-tech-detail-body ul{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;color:rgba(245,242,236,.86);font-size:15px;line-height:1.45}
+      .mobile-tech-detail-body li{display:flex;align-items:flex-start;gap:9px}
+      .mobile-tech-detail-body li:before{content:"";width:12px;height:1px;margin-top:.75em;background:var(--gold);flex:0 0 auto}
+      .mobile-tech-profile{width:100%;height:170px;margin-top:22px;object-fit:contain;border-radius:12px;background:#eef1f3}
+      .tech-strip{grid-template-columns:1fr 1fr}
+      footer{display:block;text-align:center}
+      .modal{align-items:flex-end;padding:0}
+      .modal-panel{width:100%;max-height:94svh;border-radius:26px 26px 0 0}
+      .factory-modal{align-items:center;padding:16px}
+      .factory-panel{width:min(100%,920px);border-radius:18px}
+      .factory-video{max-height:72svh}
+      .contact-grid{display:block;min-height:auto}
+      .contact-image{display:none}
+      .mobile-modal-head{display:flex;height:56px;background:#111;color:#F5F2EC;align-items:center;justify-content:flex-start;padding-inline:22px;font:600 12px var(--sans);letter-spacing:.32em;direction:ltr}
+      .contact-form{padding:26px 24px 30px}
+      .contact-form h2{font-size:52px;text-align:center}
+      .contact-form .eyebrow,.contact-form p{text-align:center}
+      .form-grid{grid-template-columns:1fr}
+      .contact-info-mobile{display:block;text-align:center;margin-top:18px;color:#5f584f;font-size:13px;line-height:1.7}
+      .project-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0;direction:ltr}
+      .project-gallery{min-height:0;height:auto;aspect-ratio:auto}
+      .project-details{padding:34px 26px;min-height:0;overflow:auto}
+      .project-details h3{font-size:44px}
+      #projectModal{align-items:center;justify-content:center;padding:10px}
+      #projectModal .project-panel{width:100%;height:98svh;max-height:none;border-radius:18px;overflow:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+      .project-gallery{touch-action:pan-y}
+      .gallery-nav{display:none}
+      .project-modal{padding:10px}
+      .project-modal-panel{width:100%;height:98svh;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);grid-template-rows:minmax(0,1fr);border-radius:18px}
+      .project-modal-content{padding:24px 28px 52px}
+      .project-modal-body{grid-template-columns:1fr;gap:16px}
+      .project-modal-systems{gap:12px;flex-wrap:wrap}
+      .project-modal-system{grid-template-rows:92px auto;width:108px;min-height:132px}
+      .project-modal-panel .project-modal-system img{width:88px;height:88px}
+    }
+
+    @media (max-width: 640px){
+      #projectModal .project-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) minmax(0,58%)}
+      .project-modal-panel{grid-template-columns:1fr;grid-template-rows:minmax(0,30%) minmax(0,70%)}
+      .project-modal-body{grid-template-columns:1fr;gap:18px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#top" class="brand"><span>ALUFAR</span> <span>ISRAEL</span></a>
+    <nav class="desktop-nav" aria-label="ניווט ראשי">
+      <a href="#projects-israel">פרויקטים בישראל</a>
+      <a href="all-projects.html">פרויקטים בעולם</a>
+      <a href="#systems">מערכות וקטלוגים</a>
+      <a href="#about">המפעל שלנו</a>
+      <button type="button" data-contact>צור קשר</button>
+    </nav>
+    <button class="hamburger" type="button" data-menu-toggle aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-label="ALUFAR hero">
+      <div class="hero-bg"></div>
+      <video class="mobile-hero-video" autoplay muted playsinline preload="auto" src="public/video/hero-mobile.mov"></video>
+      <img class="mobile-hero-logo" src="public/brand/alufar-logo-main.png" alt="ALUFAR">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow">ALUMINIUM SYSTEMS</div>
+          <h1 class="hero-title">BUILDING<br>THE FUTURE</h1>
+          <div class="hero-sub">PREMIUM FAÇADE SOLUTIONS</div>
+          <p class="hero-he">פתרונות אלומיניום אדריכליים ברמת פרימיום<br>המותאמים לפרויקטים מורכבים בישראל<br>וברחבי העולם.</p>
+          <div class="hero-actions">
+            <button class="btn btn-dark" type="button" data-contact>צור קשר</button>
+            <a class="btn btn-dark" href="#projects">לפרויקטים</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="נתוני חברה">
+      <div class="metrics-row">
+        <div class="metric">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 5 40 12v11c0 10-6.5 16-16 20C14.5 39 8 33 8 23V12l16-7Z"/><path d="m17 24 5 5 10-12"/></svg>
+          <strong>10+</strong><span>שנות ניסיון</span>
+        </div>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M9 41h30M14 41V13h12v28M26 41V7h9v34"/><path d="M18 18h4M18 25h4M18 32h4M30 14h2M30 21h2M30 28h2M30 35h2"/></svg>
+          <strong>30+</strong><span>פרויקטים שהושלמו</span>
+        </div>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17M24 7c-5 5-7 11-7 17s2 12 7 17"/></svg>
+          <strong>5+</strong><span>מדינות</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">ABOUT US</div>
+          <span class="gold-line"></span>
+          <h2>מהרעיון ועד הביצוע</h2>
+          <p>ALUFAR מתמחה בתכנון, ייצור והתקנה של מערכות אלומיניום מתקדמות לאדריכלות מודרנית. החברה משלבת טכנולוגיה, דיוק וחדשנות כדי ליצור פתרונות ברמה הגבוהה ביותר עבור פרויקטים בישראל וברחבי העולם.</p>
+          <button class="btn" type="button" data-factory-video>למפעל שלנו</button>
+        </div>
+        <div class="about-visuals">
+          <figure>
+            <img src="public/about/about-desktop-01.png" alt="תכנון מערכות אלומיניום">
+          </figure>
+          <figure>
+            <img src="public/about/about-desktop-02.png" alt="ייצור פרופילי אלומיניום">
+          </figure>
+          <figure>
+            <img src="public/about/about-desktop-03.png" alt="התקנת חזית זכוכית">
+          </figure>
+        </div>
+        <img class="about-mobile-image" src="public/about/alufar-about-mobile.png" alt="תכנון, ייצור והתקנה של מערכות אלומיניום">
+      </div>
+    </section>
+
+      <section class="israel" id="projects-israel">
+        <div class="eyebrow">PROJECTS IN ISRAEL</div>
+        <h2>פרויקטים בישראל</h2>
+      <p class="israel-text">אלופר מובילה סטנדרט חדש בתכנון, ייצור והתקנה של מערכות אלומיניום מתקדמות. כל פרויקט משלב חדשנות טכנולוגית, דיוק בביצוע ומערכות מותאמות לצרכים האדריכליים של היום. בפרויקטים ברחבי הארץ אנו גאים לקחת חלק בבנייה של מרחבים איכותיים, עמידים ומעוצבים.</p>
+        <div class="israel-cards">
+          <article class="israel-card">
+            <div class="israel-image"><img src="public/projects/israel-astral-eilat.jpg" alt="מלון אסטרל אילת"><span class="image-tag">בביצוע</span></div>
+            <div class="israel-meta">
+              <h3>מלון אסטרל</h3>
+              <p>אילת, ישראל</p>
+              <div class="israel-card-bottom">
+                <div class="israel-stat"><strong>מערכות</strong><span>חזיתות</span></div>
+                <div class="israel-stat"><strong>שנת ביצוע</strong><span>2026</span></div>
+                <button class="btn" type="button" data-project="eilat">לפרויקט <span>←</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="israel-card">
+            <div class="israel-image"><img src="public/projects/israel-bat-yam-vradim.jpg" alt="סמטת הורדים בת ים"><span class="image-tag">בביצוע</span></div>
+            <div class="israel-meta">
+              <h3>סמטת הורדים 1-5</h3>
+              <p>בת ים, ישראל</p>
+              <div class="israel-card-bottom">
+                <div class="israel-stat"><strong>מערכות</strong><span>חלונות ודלתות</span></div>
+                <div class="israel-stat"><strong>שנת ביצוע</strong><span>2026</span></div>
+                <button class="btn" type="button" data-project="batyam">לפרויקט <span>←</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="israel-feature-row bottom" aria-label="יכולות החברה">
+          <div class="israel-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="2"/></svg>
+            <div><strong>דיוק בפרטים</strong><span>תכנון הנדסי קפדני</span></div>
+          </div>
+          <div class="israel-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20"/><path d="m8 9 4 12 4-12"/></svg>
+            <div><strong>גימור מושלם</strong><span>ביצוע ברמה הגבוהה ביותר</span></div>
+          </div>
+          <div class="israel-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+            <div><strong>עמידה בזמנים</strong><span>ניהול פרויקטים מקצועי</span></div>
+          </div>
+          <div class="israel-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 4C11 5 5 11 4 20c9-1 15-7 16-16Z"/><path d="M4 20 14 10"/></svg>
+            <div><strong>אחריות מלאה</strong><span>לכל מוצר ומערכת</span></div>
+          </div>
+        </div>
+    </section>
+
+    <section class="intl" id="projects">
+        <div class="intl-grid">
+          <aside class="intl-copy">
+            <div class="eyebrow">ALL PROJECTS</div>
+            <h2>פרויקטים בינלאומיים</h2>
+            <p>חברת Alufar השתתפה בעשרות פרויקטים בינלאומיים בתחום האלומיניום והחזיתות, תוך שילוב טכנולוגיות מתקדמות, סטנדרט ביצוע גבוה וניסיון בפרויקטים מורכבים ברחבי העולם.</p>
+            <a class="btn" href="all-projects.html">לכל הפרויקטים</a>
+            <div class="progress-line"><strong id="projectIndex">01</strong><span></span><strong>05</strong></div>
+          </aside>
+          <div class="intl-carousel">
+            <button class="carousel-arrow prev" type="button" id="prevProject" aria-label="הפרויקט הקודם">‹</button>
+            <div class="intl-window">
+              <div class="intl-track" id="intlTrack"></div>
+            </div>
+            <button class="carousel-arrow next" type="button" id="nextProject" aria-label="הפרויקט הבא">›</button>
+            <div class="portfolio-thumbs" id="projectThumbs" aria-label="בחירת פרויקט"></div>
+          </div>
+        </div>
+    </section>
+
+    <section class="mobile-projects" aria-label="פרויקטים במובייל">
+      <div class="eyebrow">PROJECTS</div>
+      <h2>פרויקטים בינלאומיים</h2>
+      <p>חברת Alufar השתתפה בעשרות פרויקטים בינלאומיים בתחום האלומיניום והחזיתות, תוך שילוב טכנולוגיות מתקדמות, סטנדרט ביצוע גבוה וניסיון בפרויקטים מורכבים ברחבי העולם.</p>
+      <a class="btn mobile-all-btn" href="all-projects.html">לכל הפרויקטים</a>
+      <div class="mobile-scroller" id="mobileScroller">
+        <a class="mobile-card" href="all-projects.html#project-dost">
+          <img src="public/projects/phone-cards/dost-clean.png" alt="Dost Center">
+          <span class="mobile-card-content">
+            <span class="mobile-card-kicker">FEATURED PROJECT</span>
+            <span class="mobile-card-title">Dost Center</span>
+            <span class="mobile-card-location">
+              Baku, Azerbaijan
+            </span>
+            <span class="mobile-card-cta">לפרויקט <span>→</span></span>
+          </span>
+        </a>
+        <a class="mobile-card" href="all-projects.html#project-customs">
+          <img src="public/projects/phone-cards/customs-clean.png" alt="Baku Customs Center">
+          <span class="mobile-card-content">
+            <span class="mobile-card-kicker">FEATURED PROJECT</span>
+            <span class="mobile-card-title">Baku Customs Center</span>
+            <span class="mobile-card-location">
+              Baku, Azerbaijan
+            </span>
+            <span class="mobile-card-cta">לפרויקט <span>→</span></span>
+          </span>
+        </a>
+        <a class="mobile-card" href="all-projects.html#project-fizuli">
+          <img src="public/projects/phone-cards/fizuli-clean.png" alt="Fizuli Airport">
+          <span class="mobile-card-content">
+            <span class="mobile-card-kicker">FEATURED PROJECT</span>
+            <span class="mobile-card-title">Fizuli Airport</span>
+            <span class="mobile-card-location">
+              Fizuli, Azerbaijan
+            </span>
+            <span class="mobile-card-cta">לפרויקט <span>→</span></span>
+          </span>
+        </a>
+        <a class="mobile-card" href="all-projects.html#project-new-york">
+          <img src="public/projects/phone-cards/trylon-clean.png" alt="Trylon Tower">
+          <span class="mobile-card-content">
+            <span class="mobile-card-kicker">FEATURED PROJECT</span>
+            <span class="mobile-card-title">Trylon Tower</span>
+            <span class="mobile-card-location">
+              New York, USA
+            </span>
+            <span class="mobile-card-cta">לפרויקט <span>→</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="mobile-dots" id="mobileDots"><span class="active"></span><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="systems" id="systems">
+      <div class="systems-head">
+        <div class="eyebrow">TECHNICAL LIBRARY</div>
+        <h2>מערכות וקטלוגים טכניים</h2>
+        <p>שער מקצועי למערכות אלומיניום, פרופילים תעשייתיים ומערכות פנים וריהוט, עם מפרטים, חתכים וקטלוגים טכניים.</p>
+      </div>
+      <div class="mobile-tech-catalog" data-mobile-tech>
+        <div class="mobile-tech-top">
+          <button class="mobile-tech-back" type="button" data-tech-back hidden>חזרה</button>
+          <span class="mobile-tech-crumb" data-tech-crumb>Technical Library</span>
+        </div>
+
+        <div class="mobile-tech-view is-active" data-tech-view="main">
+          <div class="mobile-tech-stack">
+            <a class="mobile-tech-card" href="mobile-tech.html#architectural">
+              <img src="public/tech/architectural-systems-glass-facade.png" alt="מערכות אלומיניום">
+              <span class="mobile-tech-card-copy">
+                <h3>מערכות אלומיניום</h3>
+                <ul>
+                  <li>חלונות ודלתות</li>
+                  <li>חזיתות וקירות מסך</li>
+                  <li>מערכות הזזה</li>
+                  <li>מעקות ומרפסות</li>
+                </ul>
+                <span class="mobile-tech-arrow">←</span>
+              </span>
+            </a>
+            <a class="mobile-tech-card" href="mobile-tech.html#furniture">
+              <img src="public/tech/interior-furniture-systems.png" alt="מערכות לריהוט">
+              <span class="mobile-tech-card-copy">
+                <h3>פרופילים לריהוט</h3>
+                <ul>
+                  <li>פרופילי ריהוט</li>
+                  <li>ארונות ומחברים</li>
+                  <li>פתרונות מותאמים</li>
+                </ul>
+                <span class="mobile-tech-arrow">←</span>
+              </span>
+            </a>
+            <a class="mobile-tech-card" href="mobile-tech.html#industrial">
+              <img src="public/tech/industrial-profiles.png" alt="פרופילים תעשייתיים">
+              <span class="mobile-tech-card-copy">
+                <h3>פרופילים תעשייתיים</h3>
+                <ul>
+                  <li>פרופילים מדויקים</li>
+                  <li>אקסטרוזיה מתקדמת</li>
+                  <li>דיוק הנדסי</li>
+                  <li>פתרונות לתעשייה</li>
+                </ul>
+                <span class="mobile-tech-arrow">←</span>
+              </span>
+            </a>
+          </div>
+          <div class="mobile-tech-dots" data-mobile-tech-dots aria-hidden="true"></div>
+        </div>
+
+        <div class="mobile-tech-view" data-tech-view="architectural">
+          <div class="mobile-tech-list">
+            <a class="mobile-tech-list-card" href="systems.html#ft50"><img src="public/tech/ft50-facade-hero.png" alt="חזיתות"><strong>חזיתות</strong><span>←</span></a>
+            <button class="mobile-tech-list-card" type="button" data-tech-open="windows"><img src="public/tech/window-systems-hero.png" alt="חלונות ודלתות"><strong>חלונות ודלתות</strong><span>←</span></button>
+            <button class="mobile-tech-list-card" type="button" data-tech-open="sliding"><img src="public/tech/sliding-minimal-hero.png" alt="מערכות הזזה"><strong>מערכות הזזה</strong><span>←</span></button>
+            <a class="mobile-tech-list-card" href="systems.html#wt70"><img src="public/tech/balconies-hero.png" alt="מרפסות"><strong>מרפסות</strong><span>←</span></a>
+            <a class="mobile-tech-list-card" href="systems.html#railings"><img src="public/tech/railings-hero.png" alt="מעקות"><strong>מעקות</strong><span>←</span></a>
+          </div>
+        </div>
+
+        <div class="mobile-tech-view" data-tech-view="windows">
+          <div class="mobile-tech-systems">
+            <a class="mobile-system-card" href="systems.html#w50"><img src="public/tech/profiles/w-50-profile.jpg" alt="W-50"><strong>W-50</strong><span>←</span></a>
+            <a class="mobile-system-card" href="systems.html#wt60"><img src="public/tech/profiles/wt-60-profile.jpg" alt="WT-60"><strong>WT-60</strong><span>←</span></a>
+            <a class="mobile-system-card" href="systems.html#wt70-profile"><img src="public/tech/profiles/wt-70-profile.jpg" alt="WT-70"><strong>WT-70</strong><span>←</span></a>
+            <a class="mobile-system-card" href="systems.html#c60"><img src="public/tech/profiles/c-60-profile.jpg" alt="C-60"><strong>C-60</strong><span>←</span></a>
+            <a class="mobile-system-card" href="systems.html#aldox"><img src="public/tech/profiles/aldox-profile.jpg" alt="Aldox"><strong>Aldox</strong><span>←</span></a>
+          </div>
+        </div>
+
+        <div class="mobile-tech-view" data-tech-view="sliding">
+          <div class="mobile-tech-systems">
+            <a class="mobile-system-card" href="systems.html#s34"><img src="public/tech/profiles/s-34-profile.jpg" alt="S-34"><strong>S-34</strong><span>←</span></a>
+            <a class="mobile-system-card" href="systems.html#hst60"><img src="public/tech/profiles/hst-60-profile.jpg" alt="HST-60"><strong>HST-60</strong><span>←</span></a>
+          </div>
+        </div>
+
+        <div class="mobile-tech-view" data-tech-view="furniture">
+          <div class="mobile-tech-detail">
+            <div class="mobile-tech-detail-card">
+              <img src="public/tech/interior-furniture-systems.png" alt="מערכות לריהוט">
+              <div class="mobile-tech-detail-body">
+                <h3>מידות ומאפיינים של פרופילי אלומיניום לריהוט</h3>
+                <p>פרופילי אלומיניום לריהוט הם פתרון דקורטיבי ופונקציונלי המשמש לייצור רהיטים ואלמנטים מעוצבים מחומרים שונים כגון עץ, MDF, אלומיניום ופלסטיק.</p>
+                <ul>
+                  <li>פרופילי אלומיניום לריהוט נמצאים בשימוש רחב בתעשיית הריהוט והעיצוב המודרני.</li>
+                  <li>חברת Alufar משתתפת בתערוכות מובילות בתחום האלומיניום בטורקיה וברחבי העולם.</li>
+                  <li>קיימים סוגים רבים של פרופילי אלומיניום לריהוט, בהתאם לייעוד, לעיצוב ולאופן השימוש.</li>
+                </ul>
+                <img class="mobile-tech-profile" src="public/tech/profiles/furniture-profile.jpg" alt="פרופילי ריהוט">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-tech-view" data-tech-view="industrial">
+          <div class="mobile-tech-detail">
+            <div class="mobile-tech-detail-card">
+              <img src="public/tech/industrial-profiles.png" alt="פרופילים תעשייתיים">
+              <div class="mobile-tech-detail-body">
+                <h3>פרופילים תעשייתיים</h3>
+                <p>פרופילי אלומיניום סטנדרטיים הם מהסוגים הנפוצים ביותר בשימוש בתעשייה.</p>
+                <ul>
+                  <li>הצורות המרכזיות של הפרופילים כוללות: פרופילים מרובעים, עגולים ופרופילים עגולים חלולים.</li>
+                  <li>פרופילים אלו נמצאים בשימוש במגוון רחב של תחומים ותעשיות בהם נדרשים פתרונות אלומיניום פונקציונליים ועמידים.</li>
+                </ul>
+                <img class="mobile-tech-profile" src="public/tech/profiles/industrial-profile.jpg" alt="פרופילים תעשייתיים">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="system-cards">
+        <a class="system-card text-panel-card" href="systems.html#architectural">
+          <img src="public/tech/architectural-systems-glass-facade.png" alt="מערכות אלומיניום">
+          <div class="system-content">
+            <h3>מערכות<br>אלומיניום</h3>
+            <ul>
+              <li>חלונות ודלתות</li>
+              <li>חזיתות וקירות מסך</li>
+              <li>מערכות הזזה</li>
+              <li>מעקות ומרפסות</li>
+            </ul>
+          </div>
+        </a>
+        <a class="system-card furniture-card" href="systems.html#furniture">
+          <img src="public/tech/interior-furniture-systems.png" alt="מערכות פנים וריהוט">
+          <div class="system-content">
+            <div>
+              <svg class="system-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M4 12V5" />
+                <path d="M20 12V5" />
+                <path d="M4 12h16" />
+                <path d="M6 12v7" />
+                <path d="M18 12v7" />
+                <path d="M7 9h10" />
+              </svg>
+              <h3>מערכות לריהוט</h3>
+              <div class="system-label">FURNITURE SYSTEMS</div>
+              <ul>
+                <li>פרופילי ריהוט</li>
+                <li>ארונות ומחברים</li>
+                <li>פתרונות מותאמים</li>
+              </ul>
+            </div>
+          </div>
+        </a>
+        <a class="system-card text-panel-card" href="systems.html#industrial">
+          <img src="public/tech/industrial-profiles.png" alt="פרופילים תעשייתיים">
+          <div class="system-content">
+            <h3>פרופילים תעשייתיים</h3>
+            <ul>
+              <li>פרופילים מדויקים</li>
+              <li>אקסטרוזיה מתקדמת</li>
+              <li>דיוק הנדסי</li>
+              <li>פתרונות לתעשייה</li>
+            </ul>
+          </div>
+        </a>
+      </div>
+      <div class="systems-dots" id="systemsDots" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
+      <div class="tech-strip"><span>PDF Catalogs</span><span>CAD Drawings</span><span>Technical Specs</span><span>System Sections</span></div>
+      <div class="systems-cta"><a class="btn" href="systems.html">לכל המערכות והקטלוגים</a></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="brand"><span>ALUFAR</span> <span>ISRAEL</span></div>
+    <div>projects@alufar.co.il · WhatsApp +972533030373</div>
+  </footer>
+
+  <section id="project-dost" class="project-modal" aria-label="Dost Center project">
+    <div class="project-modal-panel" dir="rtl">
+      <div class="project-modal-gallery" data-hash-gallery="dost">
+        <img src="public/projects/project-dost-main-new.png" alt="Dost Center" data-gallery-image>
+        <div class="project-modal-nav">
+          <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+          <button type="button" data-gallery-next aria-label="Next image">›</button>
+        </div>
+        <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+      </div>
+      <div class="project-modal-content">
+        <h2>Dost Center</h2>
+        <p class="location">Baku, Azerbaijan</p>
+        <p>פרויקט חזית אלומיניום וזכוכית מתקדם למבנה ציבורי מודרני בבאקו.</p>
+        <a class="project-modal-close" href="#projects">סגור</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="project-new-york" class="project-modal" aria-label="Trylon Tower project">
+    <div class="project-modal-panel" dir="rtl">
+      <img src="public/projects/project-trylon-all-projects.jpg" alt="" />
+      <div class="project-modal-content">
+        <h2>Trylon Tower</h2>
+        <p class="location">New York, USA</p>
+        <div class="project-modal-body">
+          <div class="project-modal-facts" aria-label="נתוני הפרויקט">
+            <div class="project-modal-fact">
+              <span>שטח בנוי</span>
+              <strong>8419 m²</strong>
+            </div>
+            <div class="project-modal-fact">
+              <span>שנות ביצוע</span>
+              <strong>2023-2024</strong>
+            </div>
+          </div>
+          <div class="project-modal-work">
+            <h3>בפרויקט בוצעו:</h3>
+            <ul>
+              <li>תכנון זיגוג חזיתות</li>
+              <li>מערכות אלומיניום דקורטיביות לאלמנטים חלונאיים</li>
+              <li>קונסטרוקציות פלדה</li>
+              <li>מערכת קיר מסך של Alufar</li>
+              <li>מערכת חלונות של Reynaers</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-modal-systems" aria-label="מערכות ששימשו בפרויקט">
+          <div class="project-modal-system"><img src="public/tech/profiles/ft50-system-icon.png" alt="FT50"><span>FT50</span></div>
+          <div class="project-modal-system"><img src="public/tech/profiles/wt70-system-icon.png" alt="WT70"><span>WT70</span></div>
+        </div>
+        <a class="project-modal-close" href="#projects">סגור</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="project-customs" class="project-modal" aria-label="Baku Customs Office project">
+    <div class="project-modal-panel" dir="rtl">
+      <div class="project-modal-gallery" data-hash-gallery="customs">
+        <img src="public/projects/project-baku-customs-office-sunset.png" alt="Baku Customs Office" data-gallery-image>
+        <div class="project-modal-nav">
+          <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+          <button type="button" data-gallery-next aria-label="Next image">›</button>
+        </div>
+        <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+      </div>
+      <div class="project-modal-content">
+        <h2>Baku Customs Office</h2>
+        <p class="location">Baku, Azerbaijan</p>
+        <p>מערכת חיפוי אלומיניום וזכוכית מתקדמת למבנה ציבורי ייחודי בלב באקו.</p>
+        <a class="project-modal-close" href="#projects">סגור</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="project-hilton" class="project-modal" aria-label="Hilton Hotel project">
+    <div class="project-modal-panel" dir="rtl">
+      <div class="project-modal-gallery" data-hash-gallery="hilton">
+        <img src="public/projects/project-hilton-all-projects.png" alt="Hilton Hotel" data-gallery-image>
+        <div class="project-modal-nav">
+          <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+          <button type="button" data-gallery-next aria-label="Next image">›</button>
+        </div>
+        <div class="project-modal-counter" data-gallery-counter>01 / 06</div>
+      </div>
+      <div class="project-modal-content">
+        <h2>Hilton Hotel</h2>
+        <p class="location">Istanbul, Turkey</p>
+        <p>מערכות אלומיניום וזיגוג למלון יוקרתי עם חזית מודרנית ונקייה.</p>
+        <a class="project-modal-close" href="#projects">סגור</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="project-fizuli" class="project-modal" aria-label="Fizuli Airport project">
+    <div class="project-modal-panel" dir="rtl">
+      <div class="project-modal-gallery" data-hash-gallery="fizuli">
+        <img src="public/projects/project-fizuli-main-new.png" alt="Fizuli Airport" data-gallery-image>
+        <div class="project-modal-nav">
+          <button type="button" data-gallery-prev aria-label="Previous image">‹</button>
+          <button type="button" data-gallery-next aria-label="Next image">›</button>
+        </div>
+        <div class="project-modal-counter" data-gallery-counter>01 / 07</div>
+      </div>
+      <div class="project-modal-content">
+        <h2>Fizuli Airport</h2>
+        <p class="location">Fizuli, Azerbaijan</p>
+        <p>פתרונות חזית מתקדמים למבנה תעופה בינלאומי עם שילוב אלומיניום, זכוכית ופרטי גמר מדויקים.</p>
+        <a class="project-modal-close" href="#projects">סגור</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="contactModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="close" type="button" data-close-contact aria-label="סגירה">×</button>
+      <div class="mobile-modal-head">ALUFAR</div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <div class="eyebrow">contact us</div>
+          <h2>צור קשר</h2>
+          <p>נשמח לשמוע על הפרויקט שלכם</p>
+          <div class="form-grid">
+            <input required name="name" placeholder="שם מלא">
+            <input required name="phone" placeholder="מספר טלפון">
+            <input required class="wide" type="email" name="email" placeholder="אימייל">
+            <input name="company" placeholder="שם חברה">
+            <select name="type"><option value="">סוג פרויקט</option><option>מגורים</option><option>מסחרי</option><option>ציבורי</option><option>תעשייה</option></select>
+            <textarea class="wide" name="message" placeholder="הודעה"></textarea>
+          </div>
+          <button class="btn btn-dark" type="submit" data-contact-submit>שליחת פנייה</button>
+          <div class="contact-status" data-contact-status role="status" aria-live="polite"></div>
+          <div class="contact-info-mobile">projects@alufar.co.il<br>WhatsApp<br>+972533030373</div>
+        </form>
+        <div class="contact-image">
+          <img src="public/contact/contact-modal-building.png" alt="ALUFAR facade sign">
+          <div class="contact-info"><strong>projects@alufar.co.il</strong><br><br>WhatsApp<br>+972533030373</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal factory-modal" id="factoryModal" aria-hidden="true">
+    <div class="modal-panel factory-panel">
+      <video class="factory-video" id="factoryVideo" src="public/video/alufar-factory.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-panel project-panel">
+      <button class="close" type="button" data-close-project aria-label="סגירה">×</button>
+      <div class="project-layout">
+        <div class="project-gallery">
+          <img id="projectImage" src="" alt="">
+          <div class="gallery-nav"><button type="button" id="galleryPrev">‹</button><button type="button" id="galleryNext">›</button></div>
+          <div class="gallery-dots" id="projectGalleryDots" aria-hidden="true"></div>
+        </div>
+        <div class="project-details">
+          <div class="eyebrow">FEATURED PROJECT</div>
+          <h3 id="projectTitle"></h3>
+          <p class="location" id="projectLocation"></p>
+          <p id="projectDescription"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      {id:"customs",modalTarget:"all-projects.html#project-customs",title:"Baku Customs Office",location:"Baku, Azerbaijan",image:"public/projects/project-baku-customs-office-sunset.png",modalImage:"public/projects/project-baku-customs-clean.png",description:"מערכת חיפוי אלומיניום וזכוכית מתקדמת למבנה ציבורי ייחודי בבאקו, המשלבת עיצוב חדשני, ביצועים גבוהים וסטנדרטים בינלאומיים.",modalDescription:"מערכת חיפוי אלומיניום וזכוכית מתקדמת למבנה ציבורי ייחודי בלב באקו."},
+      {id:"hilton",modalTarget:"all-projects.html#project-hilton",title:"Hilton Hotel",location:"Istanbul, Turkey",image:"public/projects/project-hilton-all-projects.png",modalImage:"public/projects/project-hilton-all-projects.png",description:"חזית מלונאית אלגנטית המשלבת מערכות אלומיניום מדויקות, פתרונות זכוכית ותכנון אדריכלי ברמת אירוח בינלאומית.",modalDescription:"מערכות אלומיניום וזיגוג למלון יוקרתי עם חזית מודרנית ונקייה."},
+      {id:"trylon",modalTarget:"all-projects.html#project-new-york",title:"Trylon Tower",location:"New York, USA",image:"public/projects/project-trylon-new-york-sunset.png",modalImage:"public/projects/project-trylon-all-projects.jpg",description:"מערכת חזית אלומיניום מתקדמת עבור מגדל יוקרה מודרני בלב ניו יורק, המשלבת פונקציונליות וביצועים גבוהים.",modalDescription:"מערכת חזית אלומיניום מתקדמת עבור מגדל יוקרה מודרני בלב ברוקלין."},
+      {id:"fizuli",modalTarget:"all-projects.html#project-fizuli",title:"Fizuli Airport",location:"Fizuli, Azerbaijan",image:"public/projects/project-fizuli-main-new.png",modalImage:"public/projects/project-fizuli-main-new.png",description:"פתרונות מעטפת וחזית לפרויקט תעופה מודרני, עם דגש על עמידות, דיוק וביצוע בקנה מידה גדול.",modalDescription:"פתרונות חזית מתקדמים למבנה תעופה בינלאומי עם שילוב אלומיניום, זכוכית ופרטי גמר מדויקים."},
+      {id:"dost",modalTarget:"all-projects.html#project-dost",title:"Dost Center",location:"Baku, Azerbaijan",image:"public/projects/project-dost-main-new.png",modalImage:"public/projects/project-dost-main-new.png",description:"חזית צבעונית ודינמית למרכז ציבורי בבאקו, המשלבת מערכות אלומיניום, זכוכית ואסתטיקה עירונית מודרנית.",modalDescription:"פרויקט חזית אלומיניום וזכוכית מתקדם למבנה ציבורי מודרני בבאקו."}
+    ];
+    const israelProjects = {
+      batyam:{title:"סמטת הורדים 5-1",location:"בת ים, ישראל",description:"פרויקט מגורים בבת ים הכולל שלושה בנייני מגורים, הנמצא כיום בשלבי ביצוע. במסגרת הפרויקט מבוצעות עבודות אלומיניום הכוללות חלונות, דלתות, מעקות ומערכות אלומיניום כחלק ממעטפת הבניינים.\n\nהפרויקט משלב פתרונות אלומיניום מודרניים עם דגש על איכות ביצוע, דיוק ועמידה בסטנדרטים גבוהים.",gallery:["public/projects/israel-bat-yam-vradim.jpg","public/projects/bat-yam-gallery/club-room.jpg","public/projects/bat-yam-gallery/lobby.jpg","public/projects/bat-yam-gallery/balcony-01.jpg","public/projects/bat-yam-gallery/balcony-02.jpg","public/projects/bat-yam-gallery/exterior-day.jpg","public/projects/bat-yam-gallery/exterior-evening.jpg"]},
+      eilat:{title:"מלון אסטרל",location:"אילת, ישראל",description:"מלון יוקרה באילת\n\nפרויקט מלונאות מתקדם הכולל חזיתות זכוכית,\nמערכות אלומיניום מותאמות ופתרונות אדריכליים\nברמה גבוהה במיוחד.\n\nהפרויקט משלב תכנון מדויק, עמידות לתנאי האקלים\nשל אזור הים האדום וביצוע מוקפד\nהמותאם לסטנדרטים בינלאומיים של אירוח ונופש.",gallery:["public/projects/israel-astral-eilat.jpg","public/projects/eilat-gallery-01.jpg","public/projects/eilat-gallery-02.jpg","public/projects/eilat-gallery-03.jpg","public/projects/eilat-gallery-04.jpg","public/projects/eilat-gallery-05.jpg","public/projects/eilat-gallery-06.jpg"]}
+    };
+
+    const mobileHero = document.querySelector(".hero");
+    const mobileHeroVideo = document.querySelector(".mobile-hero-video");
+    if(mobileHero && mobileHeroVideo){
+      mobileHeroVideo.addEventListener("loadedmetadata",()=>{
+        if(mobileHeroVideo.videoWidth && mobileHeroVideo.videoHeight){
+          mobileHero.style.aspectRatio = `${mobileHeroVideo.videoWidth} / ${mobileHeroVideo.videoHeight}`;
+        }
+      });
+      mobileHeroVideo.addEventListener("ended",()=>mobileHero.classList.add("mobile-video-ended"));
+      mobileHeroVideo.play().catch(()=>{});
+    }
+
+    const track = document.getElementById("intlTrack");
+    const thumbs = document.getElementById("projectThumbs");
+    const indexLabel = document.getElementById("projectIndex");
+    let activeProject = 0;
+    track.innerHTML = projects.map((p, index) => `
+      <article class="intl-card" data-project-card="${p.id}">
+        <img src="${p.image}" alt="${p.title}">
+        <div class="intl-card-content">
+          <div class="featured">FEATURED PROJECT</div>
+          <h3>${p.title}</h3>
+          <p class="location">• ${p.location}</p>
+          <a class="slide-btn" href="${p.modalTarget}">לפרויקט <span>←</span></a>
+        </div>
+      </article>
+    `).join("");
+    thumbs.innerHTML = projects.map((p, index) => `
+      <button class="portfolio-thumb" type="button" data-project-thumb="${index}" aria-label="${p.title}">
+        <img src="${p.image}" alt="">
+        <span>${p.title}</span>
+      </button>
+    `).join("") + `
+      <a class="portfolio-thumb view-all" href="all-projects.html" aria-label="View all projects">
+        <span>View All Projects<small>All Projects</small></span>
+      </a>
+    `;
+    function renderCarousel(){
+      const cards = [...track.querySelectorAll(".intl-card")];
+      const thumbButtons = [...thumbs.querySelectorAll(".portfolio-thumb")];
+      cards.forEach((card,index)=>{
+        card.classList.toggle("is-active", index === activeProject);
+      });
+      thumbButtons.forEach((button,index)=>{
+        button.classList.toggle("is-active", index === activeProject);
+      });
+      indexLabel.textContent = String(activeProject + 1).padStart(2,"0");
+    }
+    function moveProject(direction){
+      activeProject = (activeProject + direction + projects.length) % projects.length;
+      renderCarousel();
+    }
+    document.getElementById("nextProject").addEventListener("click",()=>moveProject(1));
+    document.getElementById("prevProject").addEventListener("click",()=>moveProject(-1));
+    thumbs.addEventListener("click",(e)=>{
+      const button = e.target.closest("[data-project-thumb]");
+      if(!button) return;
+      const nextProject = Number(button.dataset.projectThumb);
+      activeProject = nextProject;
+      renderCarousel();
+    });
+    let swipeStartX = null;
+    let swipeMoved = false;
+    track.addEventListener("pointerdown",(e)=>{
+      if(e.target.closest(".slide-btn")) return;
+      swipeStartX = e.clientX;
+      swipeMoved = false;
+    });
+    track.addEventListener("pointerup",(e)=>{
+      if(swipeStartX === null) return;
+      const delta = e.clientX - swipeStartX;
+      swipeStartX = null;
+      swipeMoved = Math.abs(delta) > 48;
+      if(swipeMoved) moveProject(delta < 0 ? 1 : -1);
+    });
+    window.addEventListener("resize", renderCarousel);
+    renderCarousel();
+
+    const contactModal = document.getElementById("contactModal");
+    const siteHeader = document.querySelector(".site-header");
+    const menuToggle = document.querySelector("[data-menu-toggle]");
+    if(menuToggle && siteHeader){
+      menuToggle.addEventListener("click",()=>{
+        const isOpen = siteHeader.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      siteHeader.querySelectorAll(".desktop-nav a,.desktop-nav button").forEach(item=>{
+        item.addEventListener("click",()=>{
+          siteHeader.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded","false");
+        });
+      });
+    }
+    let lockedScrollY = 0;
+    function lockPageScroll(){
+      if(document.body.dataset.scrollLocked === "true") return;
+      lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      document.body.dataset.scrollLocked = "true";
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.documentElement.style.overflow = "hidden";
+    }
+    function unlockPageScroll(){
+      if(document.body.dataset.scrollLocked !== "true") return;
+      document.body.dataset.scrollLocked = "";
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.documentElement.style.overflow = "";
+      window.scrollTo(0, lockedScrollY);
+    }
+    function closeProjectModal(){
+      projectModal.classList.remove("open");
+      projectModal.setAttribute("aria-hidden","true");
+      unlockPageScroll();
+    }
+    const contactForm = document.getElementById("contactForm");
+    const contactSubmit = contactForm.querySelector("[data-contact-submit]");
+    const contactStatus = contactForm.querySelector("[data-contact-status]");
+    const contactSubmitText = contactSubmit.textContent;
+    const contactFields = [...contactForm.elements].filter((field)=>field.matches?.("input, select, textarea"));
+    const contactRequiredMessages = {
+      name: "נא למלא שם מלא.",
+      phone: "נא למלא מספר טלפון.",
+      email: "נא למלא כתובת אימייל."
+    };
+
+    function setContactStatus(message = "", type = ""){
+      contactStatus.textContent = message;
+      contactStatus.classList.toggle("is-success", type === "success");
+      contactStatus.classList.toggle("is-error", type === "error");
+    }
+
+    function updateContactFieldValidity(field){
+      field.setCustomValidity("");
+      if(field.validity.valueMissing){
+        field.setCustomValidity(contactRequiredMessages[field.name] || "נא למלא את השדה.");
+      }else if(field.type === "email" && field.validity.typeMismatch){
+        field.setCustomValidity("נא להזין כתובת אימייל תקינה.");
+      }
+    }
+
+    contactFields.forEach((field)=>{
+      field.addEventListener("invalid",()=>updateContactFieldValidity(field));
+      field.addEventListener("input",()=>updateContactFieldValidity(field));
+      field.addEventListener("change",()=>updateContactFieldValidity(field));
+    });
+
+    document.querySelectorAll("[data-contact]").forEach(el=>el.addEventListener("click",()=>{
+      setContactStatus();
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = contactSubmitText;
+      contactModal.classList.add("open");
+      contactModal.setAttribute("aria-hidden","false");
+      lockPageScroll();
+    }));
+    document.querySelector("[data-close-contact]").addEventListener("click",()=>{contactModal.classList.remove("open");contactModal.setAttribute("aria-hidden","true");unlockPageScroll();});
+    contactForm.addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      contactFields.forEach(updateContactFieldValidity);
+      if(!contactForm.checkValidity()){
+        contactForm.reportValidity();
+        setContactStatus("נא לבדוק את השדות ולמלא את הפרטים החסרים.", "error");
+        return;
+      }
+
+      const payload = Object.fromEntries(new FormData(contactForm).entries());
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "שולח...";
+      setContactStatus("שולחים את הפנייה...", "");
+
+      try{
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(()=>({}));
+
+        if(!response.ok || !result.ok){
+          throw new Error(result.error || "לא ניתן לשלוח את הפנייה כרגע.");
+        }
+
+        contactForm.reset();
+        setContactStatus("תודה, הפנייה נשלחה בהצלחה. נחזור אליכם בהקדם.", "success");
+      }catch(error){
+        setContactStatus(error.message || "אירעה שגיאה בשליחה. נסו שוב בעוד רגע.", "error");
+      }finally{
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = contactSubmitText;
+      }
+    });
+
+    const factoryModal = document.getElementById("factoryModal");
+    const factoryVideo = document.getElementById("factoryVideo");
+    function closeFactoryVideo(){
+      factoryModal.classList.remove("open");
+      factoryModal.setAttribute("aria-hidden","true");
+      unlockPageScroll();
+      factoryVideo.pause();
+      factoryVideo.currentTime = 0;
+    }
+    document.querySelector("[data-factory-video]").addEventListener("click",()=>{
+      factoryModal.classList.add("open");
+      factoryModal.setAttribute("aria-hidden","false");
+      lockPageScroll();
+      factoryVideo.play().catch(()=>{});
+    });
+
+    const projectModal = document.getElementById("projectModal");
+    const projectImage = document.getElementById("projectImage");
+    const projectTitle = document.getElementById("projectTitle");
+    const projectLocation = document.getElementById("projectLocation");
+    const projectDescription = document.getElementById("projectDescription");
+    const projectGallery = document.querySelector("#projectModal .project-gallery");
+    const projectGalleryDots = document.getElementById("projectGalleryDots");
+    let gallery = [], galleryIndex = 0;
+    function renderProjectDots(){
+      projectGalleryDots.innerHTML = gallery.length > 1 ? gallery.map((_, index)=>`<span class="${index === galleryIndex ? "is-active" : ""}"></span>`).join("") : "";
+    }
+    function setProjectImage(index){
+      if(!gallery.length) return;
+      galleryIndex = (index + gallery.length) % gallery.length;
+      projectImage.src = gallery[galleryIndex];
+      renderProjectDots();
+    }
+    function openProject(id){
+      const p = projects.find(item=>item.id===id) || israelProjects[id];
+      if(!p) return;
+      const isInternationalProject = projects.some(item=>item.id===id);
+      gallery = p.gallery || [p.modalImage || p.image];
+      galleryIndex = 0;
+      setProjectImage(0);
+      projectImage.alt = p.title;
+      projectTitle.textContent = p.title;
+      projectLocation.textContent = p.location;
+      projectDescription.textContent = p.modalDescription || p.description || "";
+      projectModal.classList.toggle("all-projects-style", isInternationalProject);
+      projectModal.classList.add("open");
+      projectModal.setAttribute("aria-hidden","false");
+      lockPageScroll();
+    }
+    document.addEventListener("click",(e)=>{
+      const target = e.target.closest("[data-project]");
+      if(target){ e.preventDefault(); openProject(target.dataset.project); }
+    });
+    document.querySelector("[data-close-project]").addEventListener("click",closeProjectModal);
+    document.getElementById("galleryNext").addEventListener("click",()=>setProjectImage(galleryIndex + 1));
+    document.getElementById("galleryPrev").addEventListener("click",()=>setProjectImage(galleryIndex - 1));
+
+    let projectSwipeStartX = 0;
+    let projectSwipeStartY = 0;
+    projectGallery.addEventListener("touchstart",(event)=>{
+      const touch = event.touches[0];
+      projectSwipeStartX = touch.clientX;
+      projectSwipeStartY = touch.clientY;
+    },{passive:true});
+    projectGallery.addEventListener("touchend",(event)=>{
+      if(!gallery.length) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - projectSwipeStartX;
+      const deltaY = touch.clientY - projectSwipeStartY;
+      if(Math.abs(deltaX) < 42 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+      setProjectImage(galleryIndex + (deltaX < 0 ? 1 : -1));
+    },{passive:true});
+
+    const hashGalleries = {
+      dost: [
+        "public/projects/project-dost-main-new.png",
+        "public/projects/dost-gallery/cover.jpeg",
+        "public/projects/dost-gallery/2.jpeg",
+        "public/projects/dost-gallery/3.jpeg",
+        "public/projects/dost-gallery/4.jpeg",
+        "public/projects/dost-gallery/8.jpeg",
+        "public/projects/dost-gallery/9.jpeg"
+      ],
+      customs: [
+        "public/projects/project-baku-customs-office-sunset.png",
+        "public/projects/customs-gallery/project_14.jpg",
+        "public/projects/customs-gallery/project_15.jpg",
+        "public/projects/customs-gallery/project_22.jpg",
+        "public/projects/customs-gallery/project_40.jpg",
+        "public/projects/customs-gallery/project_49.jpg",
+        "public/projects/customs-gallery/project_55.jpg"
+      ],
+      hilton: [
+        "public/projects/project-hilton-all-projects.png",
+        "public/projects/hilton-gallery/hilton-01.jpg",
+        "public/projects/hilton-gallery/hilton-02.jpg",
+        "public/projects/hilton-gallery/hilton-03.jpg",
+        "public/projects/hilton-gallery/hilton-04.jpg",
+        "public/projects/hilton-gallery/hilton-05.jpg"
+      ],
+      fizuli: [
+        "public/projects/project-fizuli-main-new.png",
+        "public/projects/fizuli-gallery/1.jpeg",
+        "public/projects/fizuli-gallery/2.jpeg",
+        "public/projects/fizuli-gallery/4.jpeg",
+        "public/projects/fizuli-gallery/5.jpeg",
+        "public/projects/fizuli-gallery/16.jpeg",
+        "public/projects/fizuli-gallery/18.jpeg"
+      ]
+    };
+    document.querySelectorAll("[data-hash-gallery]").forEach(galleryEl=>{
+      const key = galleryEl.dataset.hashGallery;
+      const images = hashGalleries[key] || [];
+      const imageEl = galleryEl.querySelector("[data-gallery-image]");
+      const counterEl = galleryEl.querySelector("[data-gallery-counter]");
+      const dotsEl = document.createElement("div");
+      let index = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      dotsEl.className = "project-modal-dots";
+      dotsEl.setAttribute("aria-hidden", "true");
+      galleryEl.appendChild(dotsEl);
+      dotsEl.innerHTML = images.map((_, dotIndex)=>`<button class="project-modal-dot${dotIndex === 0 ? " is-active" : ""}" type="button" aria-label="תמונה ${dotIndex + 1}"></button>`).join("");
+      const dots = [...dotsEl.querySelectorAll(".project-modal-dot")];
+      function renderHashGallery(){
+        if(!images.length) return;
+        imageEl.src = images[index];
+        if(counterEl) counterEl.textContent = `${String(index + 1).padStart(2,"0")} / ${String(images.length).padStart(2,"0")}`;
+        dots.forEach((dot, dotIndex)=>dot.classList.toggle("is-active", dotIndex === index));
+      }
+      function showNext(){
+        index = (index + 1) % images.length;
+        renderHashGallery();
+      }
+      function showPrev(){
+        index = (index - 1 + images.length) % images.length;
+        renderHashGallery();
+      }
+      galleryEl.querySelector("[data-gallery-next]")?.addEventListener("click", showNext);
+      galleryEl.querySelector("[data-gallery-prev]")?.addEventListener("click", showPrev);
+      dots.forEach((dot, dotIndex)=>{
+        dot.addEventListener("click",()=>{
+          index = dotIndex;
+          renderHashGallery();
+        });
+      });
+      galleryEl.addEventListener("touchstart",(event)=>{
+        const touch = event.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      }, { passive: true });
+      galleryEl.addEventListener("touchend",(event)=>{
+        const touch = event.changedTouches[0];
+        const diffX = touch.clientX - touchStartX;
+        const diffY = touch.clientY - touchStartY;
+        if(Math.abs(diffX) < 42 || Math.abs(diffX) < Math.abs(diffY)) return;
+        if(diffX < 0) showNext();
+        else showPrev();
+      });
+      renderHashGallery();
+    });
+
+    const scroller = document.getElementById("mobileScroller");
+    const dots = [...document.querySelectorAll("#mobileDots span")];
+    function updateDots(){
+      const first = scroller.querySelector(".mobile-card");
+      if(!first) return;
+      const gap = 24;
+      const w = first.getBoundingClientRect().width + gap;
+      const idx = Math.max(0, Math.min(dots.length-1, Math.round(scroller.scrollLeft / w)));
+      dots.forEach((dot,i)=>dot.classList.toggle("active", i===idx));
+    }
+    if(scroller){ scroller.addEventListener("scroll", updateDots, {passive:true}); window.addEventListener("resize", updateDots); }
+
+    const systemsScroller = document.querySelector(".system-cards");
+    const systemCards = [...document.querySelectorAll(".system-card")];
+    const systemsDots = [...document.querySelectorAll("#systemsDots span")];
+    function updateSystemDots(){
+      if(!systemsScroller || !systemCards.length) return;
+      const viewportCenter = systemsScroller.scrollLeft + systemsScroller.clientWidth / 2;
+      let activeIndex = 0;
+      let nearestDistance = Infinity;
+      systemCards.forEach((card, index)=>{
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(cardCenter - viewportCenter);
+        if(distance < nearestDistance){
+          nearestDistance = distance;
+          activeIndex = index;
+        }
+      });
+      systemCards.forEach((card,index)=>card.classList.toggle("is-active", index === activeIndex));
+      systemsDots.forEach((dot,index)=>dot.classList.toggle("active", index === activeIndex));
+    }
+    if(systemsScroller){
+      updateSystemDots();
+      systemsScroller.addEventListener("scroll", updateSystemDots, {passive:true});
+      window.addEventListener("resize", updateSystemDots);
+    }
+
+    const mobileTech = document.querySelector("[data-mobile-tech]");
+    const techBack = document.querySelector("[data-tech-back]");
+    const techCrumb = document.querySelector("[data-tech-crumb]");
+    const techViews = [...document.querySelectorAll("[data-tech-view]")];
+    const techHistory = ["main"];
+    const techStack = document.querySelector(".mobile-tech-stack");
+    const techDotsWrap = document.querySelector("[data-mobile-tech-dots]");
+    const techLabels = {
+      main: "Technical Library",
+      architectural: "מערכות אלומיניום",
+      windows: "חלונות ודלתות",
+      sliding: "מערכות הזזה",
+      furniture: "פרופילים לריהוט",
+      industrial: "פרופילים תעשייתיים",
+    };
+    function showTechView(viewName, push = true){
+      techViews.forEach((view)=>view.classList.toggle("is-active", view.dataset.techView === viewName));
+      if(push && techHistory[techHistory.length - 1] !== viewName) techHistory.push(viewName);
+      techCrumb.textContent = techLabels[viewName] || techLabels.main;
+      techBack.hidden = viewName === "main";
+      mobileTech.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    document.querySelectorAll("[data-tech-open]").forEach((button)=>{
+      button.addEventListener("click",()=>showTechView(button.dataset.techOpen));
+    });
+    techBack.addEventListener("click",()=>{
+      if(techHistory.length > 1) techHistory.pop();
+      showTechView(techHistory[techHistory.length - 1] || "main", false);
+    });
+    if(techStack && techDotsWrap){
+      const techCards = [...techStack.querySelectorAll(".mobile-tech-card")];
+      techDotsWrap.innerHTML = techCards.map((_, index)=>`<button class="mobile-tech-dot${index === 0 ? " is-active" : ""}" type="button" aria-label="כרטיס ${index + 1}"></button>`).join("");
+      const techDots = [...techDotsWrap.querySelectorAll(".mobile-tech-dot")];
+      function updateTechDots(){
+        const viewportCenter = techStack.scrollLeft + techStack.clientWidth / 2;
+        let activeIndex = 0;
+        let nearestDistance = Infinity;
+        techCards.forEach((card, index)=>{
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const distance = Math.abs(cardCenter - viewportCenter);
+          if(distance < nearestDistance){
+            nearestDistance = distance;
+            activeIndex = index;
+          }
+        });
+        techDots.forEach((dot, index)=>dot.classList.toggle("is-active", index === activeIndex));
+      }
+      techDots.forEach((dot, index)=>{
+        dot.addEventListener("click",()=>{
+          techCards[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+      });
+      updateTechDots();
+      techStack.addEventListener("scroll", updateTechDots, { passive: true });
+      window.addEventListener("resize", updateTechDots);
+    }
+
+    document.querySelectorAll(".modal").forEach(modal=>{
+      modal.addEventListener("click",(e)=>{
+        if(e.target !== modal) return;
+        if(modal === factoryModal){ closeFactoryVideo(); return; }
+        if(modal === projectModal){ closeProjectModal(); return; }
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden","true");
+        unlockPageScroll();
+      });
+    });
+  </script>
+</body>
+</html>
