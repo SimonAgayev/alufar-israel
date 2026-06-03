@@ -1,9 +1,5 @@
-import { HomeHero } from "@/components/HomeHero";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#F5F2EC]">
-      <HomeHero />
-    </main>
-  );
+  redirect("/preview.html");
 }

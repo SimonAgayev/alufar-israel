@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ALUFAR | Завод алюминиевых систем",
+  title: "ALUFAR ISRAEL | מערכות אלומיניום מתקדמות",
   description:
-    "Производство алюминиевых архитектурных систем для фасадов, витражей и сложных объектов."
+    "פתרונות אלומיניום וחזיתות אדריכליות ברמת פרימיום."
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" dir="ltr">
+    <html lang="he" dir="rtl">
       <body>{children}</body>
     </html>
   );
