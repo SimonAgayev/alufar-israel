@@ -938,7 +938,7 @@
       @media (max-width: 640px) {
         .project-modal-panel {
           grid-template-columns: 1fr;
-          grid-template-rows: minmax(0, 65%) minmax(0, 35%);
+          grid-template-rows: minmax(230px, 42%) minmax(0, 58%);
         }
 
         .project-modal-gallery {
@@ -947,6 +947,23 @@
 
         .project-modal-gallery > img {
           border-radius: 14px;
+        }
+
+        .project-modal-content {
+          padding: 26px 22px 34px;
+          overflow-y: auto;
+        }
+
+        .project-modal-kicker {
+          margin-bottom: 12px;
+        }
+
+        .project-modal-content h2 {
+          font-size: clamp(30px, 9vw, 42px);
+        }
+
+        .project-modal-divider {
+          margin: 20px 0;
         }
 
         .project-modal-body {
